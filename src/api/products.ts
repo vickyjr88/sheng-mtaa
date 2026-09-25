@@ -16,11 +16,17 @@ export async function fetchProductCategories() {
   return data.categories
 }
 
-export function whatsappOrderUrl(product: Product, whatsappPhone: string) {
+export function whatsappOrderUrl(
+  product: Product,
+  whatsappPhone: string,
+  options?: { color?: string | null; size?: string | null },
+) {
+  const sizeColour = [options?.color, options?.size].filter(Boolean).join(' / ')
   const lines = [
     "Hi! I'd like to order:",
     '',
     `*${product.name}*`,
+    ...(sizeColour ? [`Size/Colour: ${sizeColour}`] : []),
     `Price: ${product.display_price}`,
     '',
     `${window.location.origin}/products/${product.slug}`,

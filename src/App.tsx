@@ -3,6 +3,8 @@ import { Layout } from './components/Layout'
 import { AboutPage } from './pages/AboutPage'
 import { MchongoanoDetailPage } from './pages/MchongoanoDetailPage'
 import { MchongoanosPage } from './pages/MchongoanosPage'
+import { ProductDetailPage } from './pages/ProductDetailPage'
+import { ProductsPage } from './pages/ProductsPage'
 import { ProfilePage } from './pages/ProfilePage'
 import { RiengDetailPage } from './pages/RiengDetailPage'
 import { RiengsPage } from './pages/RiengsPage'
@@ -11,6 +13,7 @@ import { ShengsPage } from './pages/ShengsPage'
 import { SignInPage } from './pages/SignInPage'
 import { SignUpPage } from './pages/SignUpPage'
 import { UserPage } from './pages/UserPage'
+import { WishlistPage } from './pages/WishlistPage'
 
 export function App() {
   return (
@@ -23,6 +26,9 @@ export function App() {
         <Route path="/mchongoanos/:id" element={<MchongoanoDetailPage />} />
         <Route path="/riengs" element={<RiengsPage />} />
         <Route path="/riengs/:id" element={<RiengDetailPage />} />
+        <Route path="/products" element={<ProductsPage />} />
+        <Route path="/products/:slug" element={<ProductDetailPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/sign-in" element={<SignInPage />} />
         <Route path="/sign-up" element={<SignUpPage />} />
