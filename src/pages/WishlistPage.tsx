@@ -4,6 +4,7 @@ import { fetchWishlist } from '../api/wishlist'
 import { useAuth } from '../contexts/AuthContext'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { Spinner } from '../components/Spinner'
+import { WhatsAppOrderButton } from '../components/WhatsAppOrderButton'
 import { WishlistHeartButton } from '../components/WishlistHeartButton'
 
 export function WishlistPage() {
@@ -63,6 +64,15 @@ export function WishlistPage() {
               product={{ id: item.product_id, wishlisted: true }}
               className="absolute right-2 top-2"
             />
+            <div className="flex gap-2 px-3 pb-3">
+              <Link
+                to={`/products/${item.slug}`}
+                className="flex-1 rounded-full border-2 border-brand-500 py-1.5 text-center text-sm font-bold text-brand-600 transition-colors hover:bg-brand-500 hover:text-white"
+              >
+                View
+              </Link>
+              <WhatsAppOrderButton product={item} iconOnly className="h-9 w-9" />
+            </div>
           </article>
         ))}
       </div>

@@ -16,8 +16,10 @@ export async function fetchProductCategories() {
   return data.categories
 }
 
+export type OrderableProduct = Pick<Product, 'name' | 'display_price' | 'slug'>
+
 export function whatsappOrderUrl(
-  product: Product,
+  product: OrderableProduct,
   whatsappPhone: string,
   options?: { color?: string | null; size?: string | null },
 ) {

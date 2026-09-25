@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { Product } from '../types/api'
+import { WhatsAppOrderButton } from './WhatsAppOrderButton'
 import { WishlistHeartButton } from './WishlistHeartButton'
 
 export function ProductCard({ product }: { product: Product }) {
@@ -28,6 +29,16 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
       </Link>
       <WishlistHeartButton product={product} className="absolute right-2 top-2" />
+
+      <div className="flex gap-2 px-3 pb-3">
+        <Link
+          to={`/products/${product.slug}`}
+          className="flex-1 rounded-full border-2 border-brand-500 py-1.5 text-center text-sm font-bold text-brand-600 transition-colors hover:bg-brand-500 hover:text-white"
+        >
+          View
+        </Link>
+        <WhatsAppOrderButton product={product} iconOnly className="h-9 w-9" />
+      </div>
     </article>
   )
 }

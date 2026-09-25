@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { fetchProduct, whatsappOrderUrl } from '../api/products'
+import { fetchProduct } from '../api/products'
+import { CustomSizeToggle, WhatsAppOrderButton } from '../components/WhatsAppOrderButton'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { Spinner } from '../components/Spinner'
 import { WishlistHeartButton } from '../components/WishlistHeartButton'
@@ -12,6 +13,7 @@ export function ProductDetailPage() {
   const [activeImage, setActiveImage] = useState(0)
   const [variantId, setVariantId] = useState<number | null>(null)
   const [size, setSize] = useState<string | null>(null)
+  const [customSize, setCustomSize] = useState<string | null>(null)
 
   const { data: product, error, isPending } = useQuery({
     queryKey: ['product', slug],
@@ -23,14 +25,6 @@ export function ProductDetailPage() {
   const hasColorChoice = variants.some((v) => v.color)
   const activeVariant = variants.find((v) => v.id === variantId) ?? variants[0]
   const sizesForVariant = activeVariant?.sizes ?? []
-
-  const orderUrl = useMemo(() => {
-    if (!product) return '#'
-    return whatsappOrderUrl(product, import.meta.env.VITE_WHATSAPP_PHONE, {
-      color: hasColorChoice ? activeVariant?.color : null,
-      size,
-    })
-  }, [product, hasColorChoice, activeVariant, size])
 
   if (isPending) return <Spinner />
   if (error || !product) return <ErrorMessage />
@@ -90,6 +84,7 @@ export function ProductDetailPage() {
                     onClick={() => {
                       setVariantId(variant.id)
                       setSize(null)
+                      setCustomSize(null)
                     }}
                     className={`rounded-full border-2 px-4 py-1.5 text-sm font-semibold ${
                       activeVariant?.id === variant.id
@@ -112,26 +107,29 @@ export function ProductDetailPage() {
                   <button
                     key={s}
                     type="button"
-                    onClick={() => setSize(s)}
+                    onClick={() => {
+                      setSize(s)
+                      setCustomSize(null)
+                    }}
                     className={`rounded-full border-2 px-4 py-1.5 text-sm font-semibold ${
-                      size === s ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-line text-ink-soft'
+                      size === s && !customSize ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-line text-ink-soft'
                     }`}
                   >
                     {s}
                   </button>
                 ))}
               </div>
+              <CustomSizeToggle onCustomSize={setCustomSize} />
             </div>
           )}
 
-          <a
-            href={orderUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-6 block rounded-full bg-[#25D366] px-6 py-3 text-center font-bold text-white transition-colors hover:bg-[#1ebe5b]"
-          >
-            Order via WhatsApp
-          </a>
+          <WhatsAppOrderButton
+            product={product}
+            color={hasColorChoice ? activeVariant?.color : null}
+            size={size}
+            customSize={customSize}
+            className="mt-6"
+          />
         </div>
       </div>
     </div>
