@@ -102,3 +102,64 @@ export interface AppUser {
   last_name: string | null
   slug: string
 }
+
+export interface ProductVariant {
+  id: number
+  size: string | null
+  sizes: string[]
+  color: string | null
+  stock_quantity: number
+}
+
+export interface Product {
+  id: number
+  slug: string
+  name: string
+  brand: string | null
+  category_name: string | null
+  category_slug: string | null
+  description: string
+  price: string
+  display_price: string
+  image_urls: string[]
+  in_stock: boolean
+  wishlisted: boolean
+  variants?: ProductVariant[]
+}
+
+export interface ProductListResponse {
+  success: boolean
+  products: Product[]
+}
+
+export interface ProductResponse {
+  success: boolean
+  product: Product
+}
+
+export interface ProductCategory {
+  slug: string
+  name: string
+  product_count: number
+}
+
+export interface ProductCategoriesResponse {
+  success: boolean
+  categories: ProductCategory[]
+}
+
+export interface WishlistItem {
+  id: number
+  product_id: number
+  slug: string
+  name: string
+  brand: string | null
+  display_price: string
+  image_url: string | null
+  in_stock: boolean
+}
+
+export interface WishlistItemsResponse {
+  success: boolean
+  items: WishlistItem[]
+}
