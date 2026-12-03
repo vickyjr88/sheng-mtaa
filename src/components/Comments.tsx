@@ -8,10 +8,15 @@ import { useInfiniteScrollSentinel } from '../hooks/useInfiniteScrollSentinel'
 
 interface CommentsProps {
   commentableId: number
+  // 'Comment' lists the replies to that comment.
   commentableType: CommentableType
+  // For a reply list: what "Reply" on a reply does (opens the parent's form,
+  // since replies are one level deep).
+  onReply?: () => void
 }
 
-export function Comments({ commentableId, commentableType }: CommentsProps) {
+export function Comments({ commentableId, commentableType, onReply }: CommentsProps) {
+  const isReplyList = commentableType === 'Comment'
   const { data, error, isPending, isFetchingNextPage, fetchNextPage, hasNextPage } = useInfiniteQuery({
     queryKey: ['comments', commentableType, commentableId],
     queryFn: ({ pageParam }) => fetchComments(commentableId, commentableType, pageParam),
@@ -26,13 +31,13 @@ export function Comments({ commentableId, commentableType }: CommentsProps) {
   if (error) return <ErrorMessage />
 
   return (
-    <div className="divide-y divide-line">
-      {comments.length === 0 && !isPending && (
+    <div className={isReplyList ? 'space-y-1 border-l-2 border-line pl-4' : 'divide-y divide-line'}>
+      {comments.length === 0 && !isPending && !isReplyList && (
         <p className="py-4 text-sm text-tan">No comments yet. Be the first to say something.</p>
       )}
       {comments.map((comment, index) => (
         <div key={comment.comment.id} ref={index === comments.length - 1 ? sentinelRef : undefined}>
-          <CommentItem comment={comment} />
+          <CommentItem comment={comment} onReply={onReply} />
         </div>
       ))}
       {(isPending || isFetchingNextPage) && <Spinner />}

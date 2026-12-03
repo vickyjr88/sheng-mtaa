@@ -4,6 +4,7 @@ import { fetchSheng } from '../api/shengs'
 import { CommentForm } from '../components/CommentForm'
 import { Comments } from '../components/Comments'
 import { ErrorMessage } from '../components/ErrorMessage'
+import { LikeButton } from '../components/LikeButton'
 import { ShareButton } from '../components/ShareButton'
 import { Spinner } from '../components/Spinner'
 import { usePageTitle } from '../hooks/usePageTitle'
@@ -45,13 +46,16 @@ export function ShengDetailPage() {
       </button>
       <div className="flex items-start justify-between gap-4">
         <h1 className="text-2xl font-black text-ink">{sheng.word}</h1>
-        <ShareButton
-          path={`/shengs/${sheng.slug}`}
-          title={`${sheng.word} · Sheng Mtaa`}
-          text={`"${sheng.word}" in Sheng means: ${sheng.meaning}`}
-          contentType="Sheng"
-          itemId={sheng.slug}
-        />
+        <div className="flex shrink-0 items-center gap-2">
+          <LikeButton likeableType="Sheng" likeableId={sheng.id} />
+          <ShareButton
+            path={`/shengs/${sheng.slug}`}
+            title={`${sheng.word} · Sheng Mtaa`}
+            text={`"${sheng.word}" in Sheng means: ${sheng.meaning}`}
+            contentType="Sheng"
+            itemId={sheng.slug}
+          />
+        </div>
       </div>
       <p className="mt-2 text-base text-ink-soft">{sheng.meaning}</p>
 

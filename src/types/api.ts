@@ -84,8 +84,13 @@ export interface Comment {
     id: number
     text: string
     created_at: string
+    updated_at: string
+    user_id: number
+    commentable_type: CommentableType
+    commentable_id: string
   }
   user: CommentUser
+  reply_count: number
 }
 
 export interface CommentListResponse {
@@ -93,7 +98,8 @@ export interface CommentListResponse {
   comments: Comment[]
 }
 
-export type CommentableType = 'Sheng' | 'Mchongoano' | 'Rieng'
+// 'Comment' means a reply to that comment (one level deep).
+export type CommentableType = 'Sheng' | 'Mchongoano' | 'Rieng' | 'Comment'
 
 export interface AppUser {
   id: number

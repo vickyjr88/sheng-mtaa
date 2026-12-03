@@ -3,6 +3,10 @@ import type { Comment, CommentListResponse, CommentableType } from '../types/api
 
 const PAGE_SIZE = 20
 
+// Comment length limits enforced by the backend.
+export const COMMENT_MIN_LENGTH = 2
+export const COMMENT_MAX_LENGTH = 1000
+
 export async function fetchComments(
   commentableId: number,
   commentableType: CommentableType,
@@ -14,20 +18,27 @@ export async function fetchComments(
   return data
 }
 
-export async function createComment(
-  text: string,
-  commentableId: number,
-  commentableType: CommentableType,
-  userId: number,
-) {
-  // Comment belongs_to :user (validated, required), and the controller
-  // trusts this user_id from the request rather than deriving it from the
-  // authenticated session - so it must be sent, and it's safe to send here
-  // because it's the current, already-authenticated user's own id.
-  const { data } = await apiClient.post<Comment>('/v2/comments', {
-    comment: { text, commentable_id: commentableId, commentable_type: commentableType, user_id: userId },
+// The server sets the author from the auth token. Use commentableType
+// 'Comment' to reply to a comment.
+export async function createComment(text: string, commentableId: number, commentableType: CommentableType) {
+  const { data } = await apiClient.post<Comment['comment']>('/v2/comments', {
+    comment: { text, commentable_id: commentableId, commentable_type: commentableType },
   })
   return data
+}
+
+// Only the author may edit or delete; anyone else gets a 403.
+export async function updateComment(commentId: number, text: string) {
+  const { data } = await apiClient.patch<Comment['comment']>(`/v2/comments/${commentId}`, { comment: { text } })
+  return data
+}
+
+export async function deleteComment(commentId: number) {
+  await apiClient.delete(`/v2/comments/${commentId}`, {
+    // The endpoint answers a successful delete with 404 (kept for the
+    // Android app), and 404 also means it is already gone.
+    validateStatus: (status) => (status >= 200 && status < 300) || status === 404,
+  })
 }
 
 export { PAGE_SIZE as COMMENTS_PAGE_SIZE }

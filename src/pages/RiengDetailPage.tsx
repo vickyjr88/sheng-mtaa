@@ -4,6 +4,7 @@ import { fetchRieng } from '../api/riengs'
 import { CommentForm } from '../components/CommentForm'
 import { Comments } from '../components/Comments'
 import { ErrorMessage } from '../components/ErrorMessage'
+import { LikeButton } from '../components/LikeButton'
 import { ShareButton } from '../components/ShareButton'
 import { Spinner } from '../components/Spinner'
 import { titleFromText, usePageTitle } from '../hooks/usePageTitle'
@@ -29,7 +30,8 @@ export function RiengDetailPage() {
         &larr; Back
       </button>
       <p className="text-lg text-ink-soft">{rieng.text}</p>
-      <div className="mt-4">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <LikeButton likeableType="Rieng" likeableId={rieng.id} />
         <ShareButton
           path={`/riengs/${rieng.id}`}
           title="Rieng · Sheng Mtaa"
