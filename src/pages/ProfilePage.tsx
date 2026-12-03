@@ -1,6 +1,7 @@
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { Spinner } from '../components/Spinner'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function displayName(user: { first_name: string | null; last_name: string | null; email: string }) {
   if (user.first_name) return `${user.first_name} ${user.last_name ?? ''}`.trim()
@@ -9,6 +10,7 @@ function displayName(user: { first_name: string | null; last_name: string | null
 }
 
 export function ProfilePage() {
+  usePageTitle('Your profile')
   const { user, loading } = useAuth()
 
   if (loading) return <Spinner />

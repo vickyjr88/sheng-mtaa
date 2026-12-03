@@ -163,3 +163,11 @@ export interface WishlistItemsResponse {
   success: boolean
   items: WishlistItem[]
 }
+
+export interface SearchResponse {
+  query: string
+  shengs: Pick<Sheng, 'id' | 'word' | 'meaning' | 'slug'>[]
+  mchongoanos: Pick<Mchongoano, 'id' | 'text'>[]
+  riengs: Pick<Rieng, 'id' | 'text'>[]
+  counts: { shengs: number; mchongoanos: number; riengs: number }
+}

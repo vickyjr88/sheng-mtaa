@@ -41,6 +41,13 @@ export function initAnalytics() {
   window.gtag('config', measurementId, { send_page_view: false })
 }
 
+// Sends a GA4 event (e.g. 'share', 'search'), using GA's recommended
+// event names and parameters where one exists.
+export function trackEvent(name: string, params: Record<string, unknown> = {}) {
+  if (!analyticsEnabled || !window.gtag) return
+  window.gtag('event', name, params)
+}
+
 let lastTrackedPath: string | null = null
 
 export function trackPageView(path: string) {

@@ -7,10 +7,12 @@ import { SearchInput } from '../components/SearchInput'
 import { Spinner } from '../components/Spinner'
 import { useClientPagination } from '../hooks/useClientPagination'
 import { useInfiniteScrollSentinel } from '../hooks/useInfiniteScrollSentinel'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 const PAGE_SIZE = 24
 
 export function ProductsPage() {
+  usePageTitle('Shop')
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('')
 

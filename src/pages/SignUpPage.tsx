@@ -2,6 +2,7 @@ import { FirebaseError } from 'firebase/app'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function friendlyError(error: unknown) {
   if (error instanceof FirebaseError && error.code === 'auth/email-already-in-use') {
@@ -11,6 +12,7 @@ function friendlyError(error: unknown) {
 }
 
 export function SignUpPage() {
+  usePageTitle('Sign up')
   const { signUp } = useAuth()
   const navigate = useNavigate()
   const [firstName, setFirstName] = useState('')

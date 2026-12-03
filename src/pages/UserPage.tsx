@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { fetchUser } from '../api/users'
 import { Spinner } from '../components/Spinner'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function displayName(user: { first_name: string | null; last_name: string | null; email: string }) {
   if (user.first_name) return `${user.first_name} ${user.last_name ?? ''}`.trim()
@@ -13,6 +14,7 @@ function displayName(user: { first_name: string | null; last_name: string | null
 export function UserPage() {
   const { slug } = useParams<{ slug: string }>()
   const { user: currentUser, loading: authLoading } = useAuth()
+  usePageTitle('Profile')
 
   // The API only returns a profile for the signed-in user's own slug (it
   // 400s for anyone else's), so there's no point requesting a profile that

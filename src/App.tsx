@@ -9,6 +9,7 @@ import { ProductsPage } from './pages/ProductsPage'
 import { ProfilePage } from './pages/ProfilePage'
 import { RiengDetailPage } from './pages/RiengDetailPage'
 import { RiengsPage } from './pages/RiengsPage'
+import { SearchPage } from './pages/SearchPage'
 import { ShengDetailPage } from './pages/ShengDetailPage'
 import { ShengsPage } from './pages/ShengsPage'
 import { SignInPage } from './pages/SignInPage'
@@ -32,6 +33,7 @@ export function App() {
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/products/:slug" element={<ProductDetailPage />} />
         <Route path="/wishlist" element={<WishlistPage />} />
+        <Route path="/search" element={<SearchPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/sign-in" element={<SignInPage />} />
         <Route path="/sign-up" element={<SignUpPage />} />

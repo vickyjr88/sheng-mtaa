@@ -11,7 +11,9 @@ export default defineConfig({
     // browser only ever talks to this dev server, same-origin.
     proxy: {
       '/api': {
-        target: 'https://shengmtaa.com',
+        // Set DEV_API_PROXY_TARGET (e.g. http://localhost:3005) to develop
+        // against a local Rails server instead.
+        target: process.env.DEV_API_PROXY_TARGET || 'https://shengmtaa.com',
         changeOrigin: true,
       },
     },

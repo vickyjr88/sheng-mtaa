@@ -1,14 +1,19 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { fetchMchongoanos, MCHONGOANOS_PAGE_SIZE } from '../api/mchongoanos'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { MchongoanoCard } from '../components/MchongoanoCard'
 import { SearchInput } from '../components/SearchInput'
 import { Spinner } from '../components/Spinner'
 import { useInfiniteScrollSentinel } from '../hooks/useInfiniteScrollSentinel'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 export function MchongoanosPage() {
-  const [query, setQuery] = useState('')
+  // ?q= prefill, e.g. from the global search's "See all" link.
+  const [searchParams] = useSearchParams()
+  const [query, setQuery] = useState(() => searchParams.get('q') ?? '')
+  usePageTitle('Mchongoano')
 
   const { data, error, isPending, isFetchingNextPage, fetchNextPage, hasNextPage } = useInfiniteQuery({
     queryKey: ['mchongoanos', query],

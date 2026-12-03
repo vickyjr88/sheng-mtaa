@@ -71,6 +71,27 @@ function NavLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate
   )
 }
 
+function SearchLink({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <NavLink
+      to="/search"
+      onClick={onNavigate}
+      aria-label="Search"
+      title="Search"
+      className={({ isActive }) =>
+        `flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${
+          isActive ? 'border-brand-500 text-brand-600' : 'border-line text-ink-soft hover:border-brand-500 hover:text-ink'
+        }`
+      }
+    >
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path strokeLinecap="round" d="M20 20l-3.5-3.5" />
+      </svg>
+    </NavLink>
+  )
+}
+
 export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -81,8 +102,11 @@ export function Navigation() {
           Sheng<span className="text-brand-500">Mtaa</span>
         </NavLink>
         <nav className="hidden items-center gap-5 sm:flex">
+          <SearchLink />
           <NavLinks />
         </nav>
+        <div className="flex items-center gap-2 sm:hidden">
+          <SearchLink onNavigate={() => setMenuOpen(false)} />
         <button
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
@@ -100,6 +124,7 @@ export function Navigation() {
             </svg>
           )}
         </button>
+        </div>
       </div>
       {menuOpen && (
         <nav className="flex flex-col gap-1 border-t border-line px-4 py-3 sm:hidden">

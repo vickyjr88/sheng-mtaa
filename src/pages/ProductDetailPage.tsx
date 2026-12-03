@@ -4,7 +4,9 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { fetchProduct } from '../api/products'
 import { CustomSizeToggle, WhatsAppOrderButton } from '../components/WhatsAppOrderButton'
 import { ErrorMessage } from '../components/ErrorMessage'
+import { ShareButton } from '../components/ShareButton'
 import { Spinner } from '../components/Spinner'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { WishlistHeartButton } from '../components/WishlistHeartButton'
 
 export function ProductDetailPage() {
@@ -25,6 +27,8 @@ export function ProductDetailPage() {
   const hasColorChoice = variants.some((v) => v.color)
   const activeVariant = variants.find((v) => v.id === variantId) ?? variants[0]
   const sizesForVariant = activeVariant?.sizes ?? []
+
+  usePageTitle(product?.name)
 
   if (isPending) return <Spinner />
   if (error || !product) return <ErrorMessage />
@@ -72,6 +76,15 @@ export function ProductDetailPage() {
           </p>
 
           <p className="mt-4 text-sm text-ink-soft">{product.description}</p>
+          <div className="mt-4">
+            <ShareButton
+              path={`/products/${product.slug}`}
+              title={`${product.name} · Sheng Mtaa Shop`}
+              text={`${product.name} - ${product.display_price}`}
+              contentType="Product"
+              itemId={product.slug}
+            />
+          </div>
 
           {hasColorChoice && (
             <div className="mt-4">

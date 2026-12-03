@@ -1,4 +1,7 @@
+import { usePageTitle } from '../hooks/usePageTitle'
+
 export function AboutPage() {
+  usePageTitle('About')
   return (
     <div className="space-y-4 rounded-2xl border border-line bg-white p-6">
       <h1 className="text-xl font-black text-ink">Mtaa ya Sheng</h1>

@@ -4,7 +4,9 @@ import { fetchRieng } from '../api/riengs'
 import { CommentForm } from '../components/CommentForm'
 import { Comments } from '../components/Comments'
 import { ErrorMessage } from '../components/ErrorMessage'
+import { ShareButton } from '../components/ShareButton'
 import { Spinner } from '../components/Spinner'
+import { titleFromText, usePageTitle } from '../hooks/usePageTitle'
 
 export function RiengDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -16,6 +18,8 @@ export function RiengDetailPage() {
     enabled: Boolean(id),
   })
 
+  usePageTitle(titleFromText(rieng?.text))
+
   if (isPending) return <Spinner />
   if (error || !rieng) return <ErrorMessage />
 
@@ -25,6 +29,15 @@ export function RiengDetailPage() {
         &larr; Back
       </button>
       <p className="text-lg text-ink-soft">{rieng.text}</p>
+      <div className="mt-4">
+        <ShareButton
+          path={`/riengs/${rieng.id}`}
+          title="Rieng · Sheng Mtaa"
+          text={rieng.text}
+          contentType="Rieng"
+          itemId={rieng.id}
+        />
+      </div>
       {rieng.reference && <p className="mt-2 text-sm text-tan">Reference: {rieng.reference}</p>}
 
       <section className="mt-6 border-t border-line pt-4">

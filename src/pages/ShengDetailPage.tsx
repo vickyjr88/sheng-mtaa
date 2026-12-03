@@ -4,7 +4,9 @@ import { fetchSheng } from '../api/shengs'
 import { CommentForm } from '../components/CommentForm'
 import { Comments } from '../components/Comments'
 import { ErrorMessage } from '../components/ErrorMessage'
+import { ShareButton } from '../components/ShareButton'
 import { Spinner } from '../components/Spinner'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 const BLANK_VALUES = new Set(['-', 'Unknown', '', null, undefined])
 
@@ -28,6 +30,8 @@ export function ShengDetailPage() {
     enabled: Boolean(slug),
   })
 
+  usePageTitle(sheng?.word)
+
   if (isPending) return <Spinner />
   if (error || !sheng) return <ErrorMessage />
 
@@ -39,7 +43,16 @@ export function ShengDetailPage() {
       >
         &larr; Back
       </button>
-      <h1 className="text-2xl font-black text-ink">{sheng.word}</h1>
+      <div className="flex items-start justify-between gap-4">
+        <h1 className="text-2xl font-black text-ink">{sheng.word}</h1>
+        <ShareButton
+          path={`/shengs/${sheng.slug}`}
+          title={`${sheng.word} · Sheng Mtaa`}
+          text={`"${sheng.word}" in Sheng means: ${sheng.meaning}`}
+          contentType="Sheng"
+          itemId={sheng.slug}
+        />
+      </div>
       <p className="mt-2 text-base text-ink-soft">{sheng.meaning}</p>
 
       <div className="mt-4 space-y-1">

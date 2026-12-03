@@ -2,6 +2,7 @@ import { FirebaseError } from 'firebase/app'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function friendlyError(error: unknown) {
   if (error instanceof FirebaseError) {
@@ -16,6 +17,7 @@ function friendlyError(error: unknown) {
 }
 
 export function SignInPage() {
+  usePageTitle('Log in')
   const { signIn } = useAuth()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')

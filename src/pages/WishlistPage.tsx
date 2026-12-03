@@ -6,8 +6,10 @@ import { ErrorMessage } from '../components/ErrorMessage'
 import { Spinner } from '../components/Spinner'
 import { WhatsAppOrderButton } from '../components/WhatsAppOrderButton'
 import { WishlistHeartButton } from '../components/WishlistHeartButton'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 export function WishlistPage() {
+  usePageTitle('Wishlist')
   const { user, loading: authLoading } = useAuth()
 
   const { data: items, error, isPending } = useQuery({

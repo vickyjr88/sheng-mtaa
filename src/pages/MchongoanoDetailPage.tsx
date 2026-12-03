@@ -4,7 +4,9 @@ import { fetchMchongoano } from '../api/mchongoanos'
 import { CommentForm } from '../components/CommentForm'
 import { Comments } from '../components/Comments'
 import { ErrorMessage } from '../components/ErrorMessage'
+import { ShareButton } from '../components/ShareButton'
 import { Spinner } from '../components/Spinner'
+import { titleFromText, usePageTitle } from '../hooks/usePageTitle'
 
 export function MchongoanoDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -16,6 +18,8 @@ export function MchongoanoDetailPage() {
     enabled: Boolean(id),
   })
 
+  usePageTitle(titleFromText(mchongoano?.text))
+
   if (isPending) return <Spinner />
   if (error || !mchongoano) return <ErrorMessage />
 
@@ -25,6 +29,15 @@ export function MchongoanoDetailPage() {
         &larr; Back
       </button>
       <p className="text-lg text-ink-soft">{mchongoano.text}</p>
+      <div className="mt-4">
+        <ShareButton
+          path={`/mchongoanos/${mchongoano.id}`}
+          title="Mchongoano · Sheng Mtaa"
+          text={mchongoano.text}
+          contentType="Mchongoano"
+          itemId={mchongoano.id}
+        />
+      </div>
 
       <section className="mt-6 border-t border-line pt-4">
         <h2 className="mb-2 text-base font-bold text-ink">Comments</h2>
