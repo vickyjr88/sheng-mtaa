@@ -105,8 +105,34 @@ export interface AppUser {
   id: number
   email: string
   first_name: string | null
+  middle_name?: string | null
   last_name: string | null
+  username?: string | null
+  phone_number?: string | null
   slug: string
+}
+
+// Public profile: never email, phone or tokens.
+export interface MemberProfile {
+  user: {
+    id: number
+    slug: string
+    display_name: string
+    handle: string
+    joined_at: string
+  }
+  is_self: boolean
+  counts: { shengs: number; mchongoanos: number; riengs: number; comments: number }
+  shengs: Pick<Sheng, 'id' | 'word' | 'meaning' | 'slug' | 'created_at'>[]
+  mchongoanos: Pick<Mchongoano, 'id' | 'text' | 'created_at'>[]
+  riengs: Pick<Rieng, 'id' | 'text' | 'created_at'>[]
+}
+
+export interface ProfileUpdate {
+  first_name?: string
+  last_name?: string
+  username?: string
+  phone_number?: string
 }
 
 export interface ProductVariant {

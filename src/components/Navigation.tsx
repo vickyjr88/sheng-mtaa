@@ -33,6 +33,9 @@ function NavLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate
       </NavLink>
       {user ? (
         <>
+          <NavLink to="/submit" className={linkClass} onClick={onNavigate}>
+            + Add
+          </NavLink>
           <NavLink to="/wishlist" className={linkClass} onClick={onNavigate}>
             Wishlist
           </NavLink>

@@ -17,6 +17,8 @@ interface AuthContextValue {
   signIn: (email: string, password: string) => Promise<void>
   signUp: (firstName: string, lastName: string, email: string, password: string) => Promise<void>
   signOut: () => Promise<void>
+  // After the user edits their profile, so the whole app shows the change.
+  replaceUser: (user: AppUser) => void
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
@@ -67,6 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       async signOut() {
         await firebaseSignOut(firebaseAuth)
       },
+      replaceUser: setUser,
     }),
     [user, loading],
   )
