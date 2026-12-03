@@ -49,6 +49,9 @@ jobs:
           name: dist
           path: dist/
           retention-days: 1
+          # upload-artifact@v4 skips dotfiles by default, which dropped
+          # dist/.htaccess (the SPA rewrite), so every deep link 404'd.
+          include-hidden-files: true
 
   deploy:
     name: Deploy to Namecheap (FTPS)
