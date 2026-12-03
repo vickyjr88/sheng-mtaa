@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import { usePageViewTracking } from './hooks/usePageViewTracking'
 import { AboutPage } from './pages/AboutPage'
 import { MchongoanoDetailPage } from './pages/MchongoanoDetailPage'
 import { MchongoanosPage } from './pages/MchongoanosPage'
@@ -16,6 +17,8 @@ import { UserPage } from './pages/UserPage'
 import { WishlistPage } from './pages/WishlistPage'
 
 export function App() {
+  usePageViewTracking()
+
   return (
     <Layout>
       <Routes>

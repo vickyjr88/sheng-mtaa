@@ -32,6 +32,9 @@ See `.env.example` for the full list. You'll need:
 
 - `VITE_API_BASE_URL` — the Rails API origin (e.g. `https://shengmtaa.com`
   in production, or your local Rails server for development).
+- `VITE_GA_MEASUREMENT_ID` — the GA4 measurement ID (`G-78ZVSGBFYS`).
+  Tracking only runs in production builds; page views are sent per
+  React Router navigation (see `src/lib/analytics.ts`).
 - The Firebase web config values, from the Firebase console for the
   `sheng-mchongoano` project (Project settings → General → Your apps).
 

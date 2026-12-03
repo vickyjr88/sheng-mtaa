@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { App } from './App.tsx'
 import { AuthProvider } from './contexts/AuthContext.tsx'
+import { initAnalytics } from './lib/analytics'
 import './index.css'
 
 const queryClient = new QueryClient({
@@ -17,6 +18,8 @@ const queryClient = new QueryClient({
     },
   },
 })
+
+initAnalytics()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
