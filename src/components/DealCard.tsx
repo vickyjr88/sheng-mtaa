@@ -35,7 +35,7 @@ export function DealCard({ deal }: { deal: Deal }) {
         <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
           <span className="font-bold text-brand-600">{deal.price}</span>
           {deal.was_price_formatted && <s className="text-xs text-tan">{deal.was_price_formatted}</s>}
-          {!deal.in_stock && <span className="ml-auto text-xs font-semibold text-tan">Out of stock</span>}
+          {!deal.in_stock && <span className="ml-auto text-xs font-semibold text-tan">Available to order</span>}
         </div>
       </div>
     </Link>

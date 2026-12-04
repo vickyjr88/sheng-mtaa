@@ -59,7 +59,7 @@ export function WishlistPage() {
                 <h3 className="mt-0.5 truncate font-bold text-ink">{item.name}</h3>
                 <div className="mt-1 flex items-center justify-between">
                   <span className="font-bold text-brand-600">{priceLabel(item)}</span>
-                  {!item.in_stock && <span className="text-xs font-semibold text-tan">Out of stock</span>}
+                  {!item.in_stock && <span className="text-xs font-semibold text-tan">Available to order</span>}
                 </div>
               </div>
             </Link>

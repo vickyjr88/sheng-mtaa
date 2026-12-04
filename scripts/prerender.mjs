@@ -340,7 +340,8 @@ textKind('mchongoanos', 'mchongoanos', mchongoanos, d.mchongoanoTitle, d.mchongo
 textKind('riengs', 'riengs', riengs, d.riengTitle, d.riengDescription, 'Riengs')
 
 // Shop
-const availability = (inStock) => `https://schema.org/${inStock ? 'InStock' : 'OutOfStock'}`
+// Out-of-stock items can still be ordered (sourced on demand).
+const availability = (inStock) => `https://schema.org/${inStock ? 'InStock' : 'BackOrder'}`
 sectionPage('products', {
   body: `<ul>${products.map((p) => `<li><a href="/products/${p.slug}">${esc(p.name)}</a>${d.formatKsh(p.price) ? `: ${d.formatKsh(p.price)}` : ''}</li>`).join('')}</ul>`,
 })
@@ -375,7 +376,7 @@ for (const p of products) {
       } : undefined,
     }],
     body: `<article><h1>${esc(p.name)}</h1>${p.image_urls?.[0] ? `<img src="${esc(p.image_urls[0])}" alt="${esc(p.name)}" width="480" height="480" loading="lazy">` : ''}
-<p><strong>${esc(d.formatKsh(p.price) ?? '')}</strong>${d.usable(p.brand) ? ` · ${esc(p.brand)}` : ''}${d.usable(p.category_name) ? ` · ${esc(p.category_name)}` : ''} · ${p.in_stock === false ? 'Out of stock' : 'In stock'}</p>
+<p><strong>${esc(d.formatKsh(p.price) ?? '')}</strong>${d.usable(p.brand) ? ` · ${esc(p.brand)}` : ''}${d.usable(p.category_name) ? ` · ${esc(p.category_name)}` : ''} · ${p.in_stock === false ? 'Available to order' : 'In stock'}</p>
 ${paragraphs(p.description)}<p>Pay with M-Pesa or card. Delivery across Kenya.</p></article>`,
   })
 }

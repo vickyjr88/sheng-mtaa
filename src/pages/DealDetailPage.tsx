@@ -99,7 +99,7 @@ export function DealDetailPage() {
               </div>
             </div>
           ) : (
-            <p className="mt-2 text-sm font-semibold text-ink-soft">{deal.in_stock ? 'In stock' : 'Out of stock'}</p>
+            <p className="mt-2 text-sm font-semibold text-ink-soft">{deal.in_stock ? 'In stock' : 'Available to order'}</p>
           )}
 
           <div className="mt-6 flex flex-col gap-3">

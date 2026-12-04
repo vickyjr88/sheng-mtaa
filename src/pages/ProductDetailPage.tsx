@@ -12,6 +12,9 @@ import { WishlistHeartButton } from '../components/WishlistHeartButton'
 import { useCart } from '../contexts/CartContext'
 import { trackEvent } from '../lib/analytics'
 
+
+// The most of one item the quantity picker offers.
+const MAX_ORDER_QUANTITY = 10
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const navigate = useNavigate()
@@ -35,6 +38,9 @@ export function ProductDetailPage() {
   const activeVariant = variants.find((v) => v.id === variantId) ?? variants[0]
   const sizesForVariant = activeVariant?.sizes ?? []
   const stock = activeVariant?.stock_quantity ?? 0
+  // Items out of stock are still orderable (sourced on demand), so the
+  // quantity cap no longer depends on stock.
+  const maxQuantity = Math.max(stock, MAX_ORDER_QUANTITY)
   const chosenSize = customSize?.trim() || size
 
   usePageTitle(product ? productTitle(product) : null, {
@@ -164,7 +170,7 @@ export function ProductDetailPage() {
             </div>
           )}
 
-          {activeVariant && stock > 0 && (
+          {activeVariant && (
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <label className="flex items-center gap-2 text-sm font-semibold text-ink">
                 Qty
@@ -173,7 +179,7 @@ export function ProductDetailPage() {
                   onChange={(e) => setQuantity(Number(e.target.value))}
                   className="rounded-xl border border-line bg-surface px-3 py-2.5 text-ink focus:border-brand-500 focus:outline-none"
                 >
-                  {Array.from({ length: Math.min(stock, 10) }, (_, i) => i + 1).map((n) => (
+                  {Array.from({ length: Math.min(maxQuantity, MAX_ORDER_QUANTITY) }, (_, i) => i + 1).map((n) => (
                     <option key={n} value={n}>
                       {n}
                     </option>
@@ -196,7 +202,7 @@ export function ProductDetailPage() {
                     color: activeVariant.color,
                     size: chosenSize ?? null,
                     quantity,
-                    maxQuantity: stock,
+                    maxQuantity,
                   })
                   setAdded(true)
                   trackEvent('add_to_cart', {
@@ -209,6 +215,11 @@ export function ProductDetailPage() {
               >
                 Add to cart
               </button>
+              {stock === 0 && (
+                <p className="w-full text-sm text-ink-soft">
+                  Available to order: we'll confirm the delivery time after you order.
+                </p>
+              )}
               {added && (
                 <p role="status" className="w-full text-sm font-semibold text-ink-soft">
                   Added to your cart.{' '}
@@ -225,7 +236,7 @@ export function ProductDetailPage() {
             color={hasColorChoice ? activeVariant?.color : null}
             size={size}
             customSize={customSize}
-            className={activeVariant && stock > 0 ? 'mt-3' : 'mt-6'}
+            className={activeVariant ? 'mt-3' : 'mt-6'}
           />
         </div>
       </div>

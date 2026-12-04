@@ -25,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
           <h3 className="mt-0.5 truncate font-bold text-ink">{product.name}</h3>
           <div className="mt-1 flex items-center justify-between">
             <span className="font-bold text-brand-600">{priceLabel(product)}</span>
-            {!product.in_stock && <span className="text-xs font-semibold text-tan">Out of stock</span>}
+            {!product.in_stock && <span className="text-xs font-semibold text-tan">Available to order</span>}
           </div>
         </div>
       </Link>
