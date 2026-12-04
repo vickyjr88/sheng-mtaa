@@ -2,8 +2,9 @@ import privacyHtml from '../content/privacy.html?raw'
 import termsHtml from '../content/terms.html?raw'
 import { usePageTitle } from '../hooks/usePageTitle'
 
-// The same text as shengmtaa.com/terms and /privacy, kept as HTML files in
-// src/content (our own static copy, never user input).
+// Terms are the same text as shengmtaa.com/terms; the privacy policy was
+// rewritten here on 2026-12-04 and copied to the Rails site. Both live as
+// HTML files in src/content (our own static copy, never user input).
 const PAGES = {
   terms: { title: 'Terms of Service', html: termsHtml },
   privacy: { title: 'Privacy Policy', html: privacyHtml },

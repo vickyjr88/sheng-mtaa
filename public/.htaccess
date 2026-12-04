@@ -34,6 +34,17 @@ Options -MultiViews
 </IfModule>
 
 <IfModule mod_headers.c>
+  # Security headers. The content security policy only sets rules that
+  # can't break Google Analytics, AdSense, Firebase or Paystack: no framing
+  # by other sites, no <base> hijacking, no plugins, and HTTPS for all
+  # requests. A full script allowlist needs a report-only trial first.
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), usb=(), magnetometer=(), gyroscope=()"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+
   # Pages, crawler files and the /app.js + /app.css pointers change with
   # every build; hashed assets never do.
   <FilesMatch "(\.(html|xml|txt)|^app\.(js|css))$">
