@@ -39,3 +39,17 @@ body {
   display: flex;
   flex-direction: column;
 }
+
+/* Long-form text on the Terms and Privacy pages. */
+.legal {
+  @apply space-y-3 text-sm leading-relaxed text-ink-soft;
+}
+.legal h2 {
+  @apply pt-3 text-lg font-black text-ink;
+}
+.legal ul {
+  @apply list-disc space-y-1 pl-5;
+}
+.legal a {
+  @apply font-semibold text-brand-600 underline-offset-2 hover:underline;
+}

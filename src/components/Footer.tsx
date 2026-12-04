@@ -41,14 +41,12 @@ export function Footer() {
   return (
     <footer className="mt-6 space-y-4 rounded-2xl border border-line bg-white p-4 text-sm text-tan">
       <FooterAd />
-      <a
-        href="https://play.google.com/store/apps/details?id=net.vitaldigitalmedia.shengmchongoano"
-        target="_blank"
-        rel="noreferrer"
+      <Link
+        to="/download"
         className="block rounded-full bg-ink px-4 py-2 text-center font-semibold text-cream transition-colors hover:bg-ink-soft"
       >
         Download the app
-      </a>
+      </Link>
       <Link
         to="/donate"
         className="block rounded-full border border-brand-500 px-4 py-2 text-center font-semibold text-brand-600 transition-colors hover:bg-brand-50"
@@ -63,6 +61,20 @@ export function Footer() {
       >
         Follow @shengmtaa
       </a>
+      <nav aria-label="More" className="flex flex-wrap justify-center gap-x-4 gap-y-1 font-semibold">
+        <Link to="/faqs" className="hover:text-ink">
+          FAQs
+        </Link>
+        <Link to="/contact" className="hover:text-ink">
+          Contact
+        </Link>
+        <Link to="/terms" className="hover:text-ink">
+          Terms
+        </Link>
+        <Link to="/privacy" className="hover:text-ink">
+          Privacy
+        </Link>
+      </nav>
       <p className="text-center">&copy;{year} Vital Digital Media.</p>
     </footer>
   )

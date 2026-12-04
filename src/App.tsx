@@ -6,8 +6,14 @@ import { AboutPage } from './pages/AboutPage'
 import { CartPage } from './pages/CartPage'
 import { CheckoutCompletePage } from './pages/CheckoutCompletePage'
 import { CheckoutPage } from './pages/CheckoutPage'
+import { ContactPage } from './pages/ContactPage'
+import { DealDetailPage } from './pages/DealDetailPage'
+import { DealsPage } from './pages/DealsPage'
 import { DonateCompletePage } from './pages/DonateCompletePage'
 import { DonatePage } from './pages/DonatePage'
+import { DownloadPage } from './pages/DownloadPage'
+import { FaqPage } from './pages/FaqPage'
+import { LegalPage } from './pages/LegalPage'
 import { MchongoanoDetailPage } from './pages/MchongoanoDetailPage'
 import { MchongoanosPage } from './pages/MchongoanosPage'
 import { OrdersPage } from './pages/OrdersPage'
@@ -48,6 +54,14 @@ export function App() {
         <Route path="/orders" element={<OrdersPage />} />
         <Route path="/donate" element={<DonatePage />} />
         <Route path="/donate/complete" element={<DonateCompletePage />} />
+        <Route path="/deals" element={<DealsPage />} />
+        <Route path="/deals/:slug" element={<DealDetailPage />} />
+        <Route path="/faqs" element={<FaqPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
+        <Route path="/download" element={<DownloadPage />} />
+        <Route path="/terms" element={<LegalPage page="terms" />} />
+        <Route path="/privacy" element={<LegalPage page="privacy" />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/sign-in" element={<SignInPage />} />

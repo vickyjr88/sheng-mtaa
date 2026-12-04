@@ -29,6 +29,9 @@ function NavLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate
       <NavLink to="/products" className={linkClass} onClick={onNavigate}>
         Shop
       </NavLink>
+      <NavLink to="/deals" className={linkClass} onClick={onNavigate}>
+        Deals
+      </NavLink>
       <NavLink to="/about" className={linkClass} onClick={onNavigate}>
         About
       </NavLink>
