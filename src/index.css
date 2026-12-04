@@ -18,11 +18,42 @@
   --color-brand-600: #d17615;
   --color-brand-700: #a85e10;
 
+  /* Cards and panels; the page itself is cream. */
+  --color-surface: #ffffff;
+
+  /* Second accent for highlights (matatu-art teal next to the orange). */
+  --color-accent-500: #0f9488;
+  --color-accent-600: #0b7a70;
+
   --font-sans: "Plus Jakarta Sans", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
+/* `dark:` follows the .dark class on <html>, which index.html sets before
+   first paint from the saved choice or the system setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 html {
   color-scheme: light;
+}
+
+/* Dark mode swaps the palette itself, so every page that uses the theme
+   colours (ink, cream, surface, line, tan, brand) follows without
+   per-component dark: classes. */
+html.dark {
+  color-scheme: dark;
+  --color-ink: #f6efe6;
+  --color-ink-soft: #d8ccbe;
+  --color-tan: #b99c7a;
+  --color-cream: #14110d;
+  --color-cream-deep: #2a231c;
+  --color-surface: #1d1813;
+  --color-line: #3a3128;
+  --color-brand-50: #3a2511;
+  --color-brand-100: #4b3014;
+  --color-brand-600: #f0a94e;
+  --color-brand-700: #f6c27f;
+  --color-accent-500: #2bb5a6;
+  --color-accent-600: #4cc7b9;
 }
 
 body {
@@ -52,4 +83,19 @@ body {
 }
 .legal a {
   @apply font-semibold text-brand-600 underline-offset-2 hover:underline;
+}
+
+/* Placeholder blocks while content loads. */
+.skeleton {
+  @apply animate-pulse rounded-lg bg-cream-deep;
+}
+
+/* Keeps content clear of the mobile tab bar and the iPhone home indicator. */
+.pb-tabbar {
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 640px) {
+  .pb-tabbar {
+    padding-bottom: 0;
+  }
 }

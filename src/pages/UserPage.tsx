@@ -48,7 +48,7 @@ export function UserPage() {
   if (isPending) return <Spinner />
   if (isAxiosError(error) && error.response?.status === 404) {
     return (
-      <div className="rounded-2xl border border-line bg-white p-6 text-center">
+      <div className="rounded-2xl border border-line bg-surface p-6 text-center">
         <p className="text-ink-soft">We couldn't find that member.</p>
       </div>
     )
@@ -60,7 +60,7 @@ export function UserPage() {
   const empty = counts.shengs + counts.mchongoanos + counts.riengs === 0
 
   return (
-    <div className="rounded-2xl border border-line bg-white p-6">
+    <div className="rounded-2xl border border-line bg-surface p-6">
       <div className="flex flex-wrap items-center gap-4">
         <div
           aria-hidden="true"

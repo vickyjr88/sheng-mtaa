@@ -21,7 +21,7 @@ function Group({
   children: React.ReactNode
 }) {
   return (
-    <section className="rounded-2xl border border-line bg-white p-4">
+    <section className="rounded-2xl border border-line bg-surface p-4">
       <div className="mb-2 flex items-baseline justify-between gap-4">
         <h2 className="text-base font-black text-ink">
           {title} <span className="text-sm font-semibold text-tan">({count})</span>
@@ -91,7 +91,7 @@ export function SearchPage() {
           updateQuery(input, 0)
           inputRef.current?.blur()
         }}
-        className="rounded-2xl border border-line bg-white p-4"
+        className="rounded-2xl border border-line bg-surface p-4"
       >
         <label htmlFor="global-search" className="mb-2 block text-xl font-black text-ink">
           Search Sheng Mtaa
@@ -108,7 +108,7 @@ export function SearchPage() {
             updateQuery(event.target.value, DEBOUNCE_MS)
           }}
           placeholder="Search words, mchongoano and riengs…"
-          className="w-full rounded-full border border-line bg-white px-5 py-3 text-base text-ink placeholder:text-tan focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+          className="w-full rounded-full border border-line bg-surface px-5 py-3 text-base text-ink placeholder:text-tan focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
         />
         {!ready && (
           <p className="mt-2 text-sm text-tan">Type at least {SEARCH_MIN_LENGTH} letters to search everything at once.</p>
@@ -121,7 +121,7 @@ export function SearchPage() {
       {results && (
         <>
           {total === 0 && (
-            <p className="rounded-2xl border border-line bg-white p-4 text-sm text-ink-soft">
+            <p className="rounded-2xl border border-line bg-surface p-4 text-sm text-ink-soft">
               Hakuna kitu! Nothing matches “{results.query}”.
             </p>
           )}

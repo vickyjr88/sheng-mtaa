@@ -37,7 +37,7 @@ export function ShengDetailPage() {
   if (error || !sheng) return <ErrorMessage />
 
   return (
-    <div className="rounded-2xl border border-line bg-white p-6">
+    <div className="rounded-2xl border border-line bg-surface p-6">
       <button
         onClick={() => navigate(-1)}
         className="mb-4 text-sm font-semibold text-tan hover:text-ink"

@@ -58,7 +58,7 @@ export function LikeButton({ likeableType, likeableId }: LikeButtonProps) {
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors disabled:opacity-70 ${
         liked
           ? 'border-brand-500 bg-brand-500/10 text-brand-600'
-          : 'border-line bg-white text-ink-soft hover:border-brand-500 hover:text-brand-600'
+          : 'border-line bg-surface text-ink-soft hover:border-brand-500 hover:text-brand-600'
       }`}
     >
       <svg

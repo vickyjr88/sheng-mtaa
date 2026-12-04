@@ -3,6 +3,7 @@ import { Layout } from './components/Layout'
 import { useScrollToTop } from './hooks/useScrollToTop'
 import { usePageViewTracking } from './hooks/usePageViewTracking'
 import { AboutPage } from './pages/AboutPage'
+import { AccountPage } from './pages/AccountPage'
 import { CartPage } from './pages/CartPage'
 import { CheckoutCompletePage } from './pages/CheckoutCompletePage'
 import { CheckoutPage } from './pages/CheckoutPage'
@@ -13,6 +14,7 @@ import { DonateCompletePage } from './pages/DonateCompletePage'
 import { DonatePage } from './pages/DonatePage'
 import { DownloadPage } from './pages/DownloadPage'
 import { FaqPage } from './pages/FaqPage'
+import { HomePage } from './pages/HomePage'
 import { LegalPage } from './pages/LegalPage'
 import { MchongoanoDetailPage } from './pages/MchongoanoDetailPage'
 import { MchongoanosPage } from './pages/MchongoanosPage'
@@ -38,7 +40,7 @@ export function App() {
   return (
     <Layout>
       <Routes>
-        <Route path="/" element={<ShengsPage />} />
+        <Route path="/" element={<HomePage />} />
         <Route path="/shengs" element={<ShengsPage />} />
         <Route path="/shengs/:slug" element={<ShengDetailPage />} />
         <Route path="/mchongoanos" element={<MchongoanosPage />} />
@@ -67,6 +69,7 @@ export function App() {
         <Route path="/sign-in" element={<SignInPage />} />
         <Route path="/sign-up" element={<SignUpPage />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/me" element={<AccountPage />} />
         <Route path="/submit" element={<SubmitPage />} />
         <Route path="/users/:slug" element={<UserPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

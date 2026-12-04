@@ -29,3 +29,10 @@ export async function fetchRecentShengs() {
 }
 
 export { PAGE_SIZE as SHENGS_PAGE_SIZE }
+
+export type WordOfTheDay = Pick<Sheng, 'id' | 'word' | 'meaning' | 'use' | 'synonyms' | 'origin' | 'slug'>
+
+export async function fetchWordOfTheDay() {
+  const { data } = await apiClient.get<{ date: string; sheng: WordOfTheDay }>('/v2/word_of_the_day')
+  return data
+}

@@ -14,10 +14,10 @@ const dateFormat = new Intl.DateTimeFormat('en-KE', { day: 'numeric', month: 'sh
 
 function PaymentBadge({ order }: { order: OrderSummary }) {
   const [label, className] = order.paid
-    ? ['Paid', 'bg-green-100 text-green-700']
+    ? ['Paid', 'bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300']
     : order.payment_status === 'failed'
-      ? ['Payment failed', 'bg-red-100 text-red-700']
-      : ['Not paid', 'bg-amber-100 text-amber-700']
+      ? ['Payment failed', 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300']
+      : ['Not paid', 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300']
   return <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${className}`}>{label}</span>
 }
 
@@ -29,7 +29,7 @@ function OrderCard({ order }: { order: OrderSummary }) {
   const cancelled = order.status === 'cancelled'
 
   return (
-    <li className="rounded-2xl border border-line bg-white p-5">
+    <li className="rounded-2xl border border-line bg-surface p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="font-black text-ink">Order #{order.id}</p>
@@ -92,7 +92,7 @@ export function OrdersPage() {
     <div>
       <h1 className="mb-4 text-2xl font-black text-ink">My orders</h1>
       {orders.data.length === 0 ? (
-        <div className="rounded-2xl border border-line bg-white p-8 text-center">
+        <div className="rounded-2xl border border-line bg-surface p-8 text-center">
           <p className="text-ink-soft">You haven't ordered anything yet.</p>
           <Link to="/products" className="mt-3 inline-block font-semibold text-brand-600 hover:underline">
             Browse the shop

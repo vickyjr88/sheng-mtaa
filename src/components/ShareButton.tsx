@@ -81,7 +81,7 @@ export function ShareButton({ path, text, title, contentType, itemId }: ShareBut
         onClick={() => void handleClick()}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold text-ink-soft transition-colors hover:border-brand-500 hover:text-brand-600"
+        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink-soft transition-colors hover:border-brand-500 hover:text-brand-600"
       >
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6" />
@@ -89,7 +89,7 @@ export function ShareButton({ path, text, title, contentType, itemId }: ShareBut
         Share
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 z-20 mt-2 w-48 overflow-hidden rounded-xl border border-line bg-white py-1 shadow-lg">
+        <div role="menu" className="absolute right-0 z-20 mt-2 w-48 overflow-hidden rounded-xl border border-line bg-surface py-1 shadow-lg">
           {links.map((link) => (
             <a
               key={link.method}

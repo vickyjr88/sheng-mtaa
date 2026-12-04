@@ -13,7 +13,7 @@ export function LegalPage({ page }: { page: keyof typeof PAGES }) {
   const { title, html } = PAGES[page]
   usePageTitle(title)
   return (
-    <article className="rounded-2xl border border-line bg-white p-6">
+    <article className="rounded-2xl border border-line bg-surface p-6">
       <h1 className="text-2xl font-black text-ink">{title}</h1>
       <div className="legal mt-4" dangerouslySetInnerHTML={{ __html: html }} />
     </article>

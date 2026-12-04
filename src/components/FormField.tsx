@@ -1,7 +1,7 @@
 import { useId, type InputHTMLAttributes, type TextareaHTMLAttributes } from 'react'
 
 const controlClass =
-  'mt-1 w-full rounded-xl border border-line bg-white px-4 py-2.5 text-ink placeholder:text-tan focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30'
+  'mt-1 w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-ink placeholder:text-tan focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30'
 
 interface FieldProps {
   label: string
@@ -51,7 +51,7 @@ export function TextAreaField({
 export function FormErrors({ messages }: { messages: string[] }) {
   if (!messages.length) return null
   return (
-    <ul role="alert" className="space-y-1 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+    <ul role="alert" className="space-y-1 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
       {messages.map((message) => (
         <li key={message}>{message}</li>
       ))}

@@ -4,6 +4,8 @@ import { fetchDealCategories, fetchDeals } from '../api/info'
 import { DealCard } from '../components/DealCard'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { SearchInput } from '../components/SearchInput'
+import { PageHeader } from '../components/PageHeader'
+import { SkeletonTiles } from '../components/Skeleton'
 import { Spinner } from '../components/Spinner'
 import { useClientPagination } from '../hooks/useClientPagination'
 import { useInfiniteScrollSentinel } from '../hooks/useInfiniteScrollSentinel'
@@ -38,11 +40,8 @@ export function DealsPage() {
 
   return (
     <div>
-      <div className="mb-4">
-        <h1 className="text-2xl font-black text-ink">Deals</h1>
-        <p className="text-sm text-ink-soft">Fresh kicks from our partner shop, Drip Emporium in Nairobi CBD.</p>
-      </div>
-      <div className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4 sm:flex-row sm:items-center">
+      <PageHeader title="Deals" subtitle="Fresh kicks from our partner shop, Drip Emporium in Nairobi CBD." />
+      <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:flex-row sm:items-center">
         <div className="flex-1">
           <SearchInput value={query} onChange={setQuery} placeholder="Search deals…" />
         </div>
@@ -50,7 +49,7 @@ export function DealsPage() {
           value={category}
           onChange={(e) => setCategory(e.target.value)}
           aria-label="Category"
-          className="rounded-full border border-line bg-white px-4 py-3 text-sm text-ink focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+          className="rounded-full border border-line bg-surface px-4 py-3 text-sm text-ink focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
         >
           <option value="">All categories</option>
           {categories.data?.map((c) => (
@@ -68,7 +67,11 @@ export function DealsPage() {
       </div>
 
       {deals.isError && <ErrorMessage />}
-      {deals.isPending && <Spinner />}
+      {deals.isPending && (
+        <div className="mt-4">
+          <SkeletonTiles />
+        </div>
+      )}
       {deals.isSuccess && filtered.length === 0 && (
         <p className="py-8 text-center text-sm text-tan">No deals match your search.</p>
       )}

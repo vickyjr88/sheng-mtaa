@@ -9,7 +9,7 @@ export function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="rounded-2xl border border-line bg-white p-8 text-center">
+      <div className="rounded-2xl border border-line bg-surface p-8 text-center">
         <h1 className="text-xl font-black text-ink">Your cart is empty</h1>
         <p className="mt-2 text-sm text-ink-soft">Find something you like in the shop.</p>
         <Link
@@ -23,7 +23,7 @@ export function CartPage() {
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-white p-6">
+    <div className="rounded-2xl border border-line bg-surface p-6">
       <h1 className="text-2xl font-black text-ink">Your cart</h1>
       <ul className="mt-4 divide-y divide-line">
         {items.map((item) => {

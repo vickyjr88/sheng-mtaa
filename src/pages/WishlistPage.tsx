@@ -22,7 +22,7 @@ export function WishlistPage() {
   if (!user) return <Navigate to="/sign-in" replace />
 
   return (
-    <div className="rounded-2xl border border-line bg-white p-4">
+    <div className="rounded-2xl border border-line bg-surface p-4">
       <h1 className="mb-4 text-xl font-black text-ink">Your wishlist</h1>
 
       {error && <ErrorMessage />}
@@ -39,7 +39,7 @@ export function WishlistPage() {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {items?.map((item) => (
-          <article key={item.id} className="group relative overflow-hidden rounded-2xl border border-line bg-white">
+          <article key={item.id} className="group relative overflow-hidden rounded-2xl border border-line bg-surface">
             <Link to={`/products/${item.slug}`} className="block">
               <div className="aspect-square overflow-hidden bg-cream-deep">
                 {item.image_url ? (

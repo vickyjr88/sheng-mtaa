@@ -42,7 +42,7 @@ export function ProductDetailPage() {
   if (error || !product) return <ErrorMessage />
 
   return (
-    <div className="rounded-2xl border border-line bg-white p-6">
+    <div className="rounded-2xl border border-line bg-surface p-6">
       <button onClick={() => navigate(-1)} className="mb-4 text-sm font-semibold text-tan hover:text-ink">
         &larr; Back
       </button>
@@ -152,7 +152,7 @@ export function ProductDetailPage() {
                 }}
               />
               {sizeMissing && (
-                <p role="alert" className="mt-2 text-sm font-semibold text-red-600">
+                <p role="alert" className="mt-2 text-sm font-semibold text-red-600 dark:text-red-400">
                   Pick a size first.
                 </p>
               )}
@@ -166,7 +166,7 @@ export function ProductDetailPage() {
                 <select
                   value={quantity}
                   onChange={(e) => setQuantity(Number(e.target.value))}
-                  className="rounded-xl border border-line bg-white px-3 py-2.5 text-ink focus:border-brand-500 focus:outline-none"
+                  className="rounded-xl border border-line bg-surface px-3 py-2.5 text-ink focus:border-brand-500 focus:outline-none"
                 >
                   {Array.from({ length: Math.min(stock, 10) }, (_, i) => i + 1).map((n) => (
                     <option key={n} value={n}>

@@ -102,7 +102,7 @@ export function CheckoutPage() {
           e.preventDefault()
           order.mutate()
         }}
-        className="space-y-4 rounded-2xl border border-line bg-white p-6"
+        className="space-y-4 rounded-2xl border border-line bg-surface p-6"
       >
         <h2 className="font-black text-ink">Your details</h2>
         <TextField label="Full name" value={details.name} onChange={set('name')} required autoComplete="name" />
@@ -135,7 +135,7 @@ export function CheckoutPage() {
               required
               value={details.shipping_method}
               onChange={(e) => set('shipping_method')(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-line bg-white px-4 py-2.5 text-ink focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+              className="mt-1 w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-ink focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
             >
               <option value="">Choose how to get it</option>
               {shipping.data!.map((m) => (
@@ -173,7 +173,7 @@ export function CheckoutPage() {
         )}
       </form>
 
-      <aside className="h-fit rounded-2xl border border-line bg-white p-6">
+      <aside className="h-fit rounded-2xl border border-line bg-surface p-6">
         <h2 className="font-black text-ink">Order summary</h2>
         <ul className="mt-3 space-y-2 text-sm">
           {cart.items.map((i) => (

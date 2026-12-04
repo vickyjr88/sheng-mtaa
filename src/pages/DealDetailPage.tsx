@@ -27,7 +27,7 @@ export function DealDetailPage() {
   if (isPending) return <Spinner />
   if (isAxiosError(error) && error.response?.status === 404) {
     return (
-      <div className="rounded-2xl border border-line bg-white p-6 text-center">
+      <div className="rounded-2xl border border-line bg-surface p-6 text-center">
         <p className="text-ink-soft">This deal is no longer available.</p>
         <Link to="/deals" className="mt-3 inline-block font-semibold text-brand-600 hover:underline">
           See all deals
@@ -42,7 +42,7 @@ export function DealDetailPage() {
     trackEvent('select_promotion', { promotion_id: deal.slug, promotion_name: deal.title, creative_slot: where })
 
   return (
-    <div className="rounded-2xl border border-line bg-white p-6">
+    <div className="rounded-2xl border border-line bg-surface p-6">
       <button onClick={() => navigate(-1)} className="mb-4 text-sm font-semibold text-tan hover:text-ink">
         &larr; Back
       </button>

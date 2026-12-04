@@ -36,7 +36,7 @@ export function DonatePage() {
   if (donation.isSuccess) return <Spinner />
 
   return (
-    <div className="mx-auto max-w-lg rounded-2xl border border-line bg-white p-6">
+    <div className="mx-auto max-w-lg rounded-2xl border border-line bg-surface p-6">
       <h1 className="text-2xl font-black text-ink">Support Sheng Mtaa</h1>
       <p className="mt-2 text-sm text-ink-soft">
         Sheng Mtaa is free for everyone. A small donation keeps the dictionary growing and the servers running.
@@ -82,7 +82,7 @@ export function DonatePage() {
               setOther(e.target.value)
             }}
             placeholder="e.g. 250"
-            className="mt-1 w-full rounded-xl border border-line bg-white px-4 py-2.5 text-ink placeholder:text-tan focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+            className="mt-1 w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-ink placeholder:text-tan focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
           />
         </fieldset>
         <TextField

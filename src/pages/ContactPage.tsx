@@ -45,7 +45,7 @@ export function ContactPage() {
   }
 
   return (
-    <div className="mx-auto max-w-xl rounded-2xl border border-line bg-white p-6">
+    <div className="mx-auto max-w-xl rounded-2xl border border-line bg-surface p-6">
       <h1 className="text-2xl font-black text-ink">Contact us</h1>
       <p className="mt-2 text-sm text-ink-soft">
         Questions, a word we got wrong, an order, or just sema? Send us a message. You might find a quick answer in

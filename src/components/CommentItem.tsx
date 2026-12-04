@@ -104,7 +104,7 @@ export function CommentItem({ comment, onReply }: CommentItemProps) {
             maxLength={COMMENT_MAX_LENGTH}
             rows={2}
             autoFocus
-            className="w-full rounded-xl border border-line bg-white px-4 py-2 text-sm text-ink focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+            className="w-full rounded-xl border border-line bg-surface px-4 py-2 text-sm text-ink focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
           />
           <div className="flex items-center gap-3 text-sm">
             <button

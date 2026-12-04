@@ -5,6 +5,8 @@ import { fetchRiengs, RIENGS_PAGE_SIZE } from '../api/riengs'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { RiengCard } from '../components/RiengCard'
 import { SearchInput } from '../components/SearchInput'
+import { PageHeader } from '../components/PageHeader'
+import { SkeletonCards } from '../components/Skeleton'
 import { Spinner } from '../components/Spinner'
 import { useInfiniteScrollSentinel } from '../hooks/useInfiniteScrollSentinel'
 import { usePageTitle } from '../hooks/usePageTitle'
@@ -27,17 +29,26 @@ export function RiengsPage() {
   const riengs = data?.pages.flatMap((page) => page.riengs) ?? []
 
   return (
-    <div className="rounded-2xl border border-line bg-white p-4">
-      <SearchInput value={query} onChange={setQuery} placeholder="Search Rieng…" />
+    <div>
+      <PageHeader title="Riengs" subtitle="Lines and rhymes from the streets.">
+        <SearchInput value={query} onChange={setQuery} placeholder="Search Rieng…" />
+      </PageHeader>
       {error && <ErrorMessage />}
-      <div className="mt-4">
-        {riengs.map((rieng, index) => (
-          <div key={rieng.id} ref={index === riengs.length - 1 ? sentinelRef : undefined}>
-            <RiengCard rieng={rieng} />
-          </div>
-        ))}
-      </div>
-      {(isPending || isFetchingNextPage) && <Spinner />}
+      {isPending ? (
+        <SkeletonCards count={6} />
+      ) : (
+        <div className="columns-1 gap-3 sm:columns-2">
+          {riengs.map((rieng, index) => (
+            <div key={rieng.id} ref={index === riengs.length - 1 ? sentinelRef : undefined}>
+              <RiengCard rieng={rieng} />
+            </div>
+          ))}
+        </div>
+      )}
+      {!isPending && !error && riengs.length === 0 && (
+        <p className="py-8 text-center text-sm text-tan">Hakuna kitu. Nothing matches your search.</p>
+      )}
+      {isFetchingNextPage && <Spinner />}
     </div>
   )
 }

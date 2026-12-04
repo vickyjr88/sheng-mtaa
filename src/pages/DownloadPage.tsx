@@ -21,7 +21,7 @@ export function DownloadPage() {
   })
 
   const android = (
-    <section className="rounded-2xl border border-line bg-white p-6">
+    <section className="rounded-2xl border border-line bg-surface p-6">
       <h2 className="text-lg font-black text-ink">Android</h2>
       <p className="mt-1 text-sm text-ink-soft">Sheng, mchongoano and riengs in your pocket.</p>
       <a
@@ -37,7 +37,7 @@ export function DownloadPage() {
   )
 
   const ios = (
-    <section className="rounded-2xl border border-line bg-white p-6">
+    <section className="rounded-2xl border border-line bg-surface p-6">
       <h2 className="text-lg font-black text-ink">iPhone</h2>
       {waitlist.isSuccess ? (
         <p role="status" className="mt-2 text-sm font-semibold text-ink-soft">

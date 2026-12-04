@@ -14,7 +14,7 @@ export function DealCard({ deal }: { deal: Deal }) {
   return (
     <Link
       to={`/deals/${deal.slug}`}
-      className="group relative block overflow-hidden rounded-2xl border border-line bg-white"
+      className="group relative block overflow-hidden rounded-2xl border border-line bg-surface"
     >
       <div className="aspect-square overflow-hidden bg-cream-deep">
         {deal.image_link ? (

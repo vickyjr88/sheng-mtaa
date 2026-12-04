@@ -5,6 +5,8 @@ import { fetchMchongoanos, MCHONGOANOS_PAGE_SIZE } from '../api/mchongoanos'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { MchongoanoCard } from '../components/MchongoanoCard'
 import { SearchInput } from '../components/SearchInput'
+import { PageHeader } from '../components/PageHeader'
+import { SkeletonCards } from '../components/Skeleton'
 import { Spinner } from '../components/Spinner'
 import { useInfiniteScrollSentinel } from '../hooks/useInfiniteScrollSentinel'
 import { usePageTitle } from '../hooks/usePageTitle'
@@ -27,17 +29,26 @@ export function MchongoanosPage() {
   const mchongoanos = data?.pages.flatMap((page) => page.mchongoanos) ?? []
 
   return (
-    <div className="rounded-2xl border border-line bg-white p-4">
-      <SearchInput value={query} onChange={setQuery} placeholder="Search Mchongoano…" />
+    <div>
+      <PageHeader title="Mchongoano" subtitle="Playful roasts. Usichukulie personal.">
+        <SearchInput value={query} onChange={setQuery} placeholder="Search Mchongoano…" />
+      </PageHeader>
       {error && <ErrorMessage />}
-      <div className="mt-4">
-        {mchongoanos.map((mchongoano, index) => (
-          <div key={mchongoano.id} ref={index === mchongoanos.length - 1 ? sentinelRef : undefined}>
-            <MchongoanoCard mchongoano={mchongoano} />
-          </div>
-        ))}
-      </div>
-      {(isPending || isFetchingNextPage) && <Spinner />}
+      {isPending ? (
+        <SkeletonCards count={6} />
+      ) : (
+        <div className="columns-1 gap-3 sm:columns-2">
+          {mchongoanos.map((mchongoano, index) => (
+            <div key={mchongoano.id} ref={index === mchongoanos.length - 1 ? sentinelRef : undefined}>
+              <MchongoanoCard mchongoano={mchongoano} />
+            </div>
+          ))}
+        </div>
+      )}
+      {!isPending && !error && mchongoanos.length === 0 && (
+        <p className="py-8 text-center text-sm text-tan">Hakuna kitu. Nothing matches your search.</p>
+      )}
+      {isFetchingNextPage && <Spinner />}
     </div>
   )
 }

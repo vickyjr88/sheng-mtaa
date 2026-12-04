@@ -98,7 +98,7 @@ export function ProfilePage() {
   if (!user) return <Navigate to="/sign-in" replace />
 
   return (
-    <div className="rounded-2xl border border-line bg-white p-6">
+    <div className="rounded-2xl border border-line bg-surface p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h1 className="text-xl font-black text-ink">Edit your profile</h1>
         <div className="flex gap-2 text-sm">

@@ -159,7 +159,7 @@ export function SubmitPage() {
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-white p-6">
+    <div className="rounded-2xl border border-line bg-surface p-6">
       <h1 className="text-xl font-black text-ink">{KINDS[kind].title}</h1>
       <p className="mt-1 text-sm text-tan">
         It goes live straight away under your name. Keep it clean and kind, and see your posts on{' '}
@@ -180,7 +180,7 @@ export function SubmitPage() {
             className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${
               kind === key
                 ? 'border-brand-500 bg-brand-500 text-white'
-                : 'border-line bg-white text-ink-soft hover:border-brand-500 hover:text-brand-600'
+                : 'border-line bg-surface text-ink-soft hover:border-brand-500 hover:text-brand-600'
             }`}
           >
             {KINDS[key].label}

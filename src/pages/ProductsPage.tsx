@@ -4,6 +4,8 @@ import { fetchProductCategories, fetchProducts } from '../api/products'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { ProductCard } from '../components/ProductCard'
 import { SearchInput } from '../components/SearchInput'
+import { PageHeader } from '../components/PageHeader'
+import { SkeletonTiles } from '../components/Skeleton'
 import { Spinner } from '../components/Spinner'
 import { useClientPagination } from '../hooks/useClientPagination'
 import { useInfiniteScrollSentinel } from '../hooks/useInfiniteScrollSentinel'
@@ -45,14 +47,15 @@ export function ProductsPage() {
 
   return (
     <div>
-      <div className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4 sm:flex-row">
+      <PageHeader title="Shop" subtitle="Kicks and fits, paid with M-Pesa or card and delivered to you." />
+      <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:flex-row">
         <div className="flex-1">
           <SearchInput value={query} onChange={setQuery} placeholder="Search products…" />
         </div>
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="rounded-full border border-line bg-white px-4 py-3 text-sm text-ink focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+          className="rounded-full border border-line bg-surface px-4 py-3 text-sm text-ink focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
         >
           <option value="">All categories</option>
           {categories?.map((c) => (
@@ -64,7 +67,11 @@ export function ProductsPage() {
       </div>
 
       {error && <ErrorMessage />}
-      {isPending && <Spinner />}
+      {isPending && (
+        <div className="mt-4">
+          <SkeletonTiles />
+        </div>
+      )}
 
       {!isPending && filtered.length === 0 && (
         <p className="py-8 text-center text-sm text-tan">No products match your search.</p>

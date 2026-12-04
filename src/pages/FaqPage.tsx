@@ -10,7 +10,7 @@ export function FaqPage() {
   const { data, isPending, isError } = useQuery({ queryKey: ['faqs'], queryFn: fetchFaqs, staleTime: 60 * 60 * 1000 })
 
   return (
-    <div className="rounded-2xl border border-line bg-white p-6">
+    <div className="rounded-2xl border border-line bg-surface p-6">
       <h1 className="text-2xl font-black text-ink">Frequently asked questions</h1>
       {isPending && <Spinner />}
       {isError && <ErrorMessage />}

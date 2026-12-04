@@ -5,7 +5,7 @@ import { WishlistHeartButton } from './WishlistHeartButton'
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="group relative overflow-hidden rounded-2xl border border-line bg-white">
+    <article className="group relative overflow-hidden rounded-2xl border border-line bg-surface">
       <Link to={`/products/${product.slug}`} className="block">
         <div className="aspect-square overflow-hidden bg-cream-deep">
           {product.image_urls[0] ? (
