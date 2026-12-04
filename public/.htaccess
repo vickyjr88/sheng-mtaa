@@ -1,15 +1,45 @@
 # React Router client-side routing: a request for a deep link like
 # /shengs/safocalto has no matching file on the server, so without this
 # Apache returns a 404 instead of letting index.html load and React
-# Router take over. Falls through to real files/directories (assets,
-# favicon, etc.) first, then rewrites everything else to index.html.
+# Router take over.
+#
+# scripts/prerender.mjs writes a ready-made page for every public URL
+# (/shengs/safocalto -> shengs/safocalto.html, / -> _home.html) with its
+# own title, description, preview image, structured data and content, for
+# search engines, AI crawlers and link previews. Those are served first;
+# everything else (cart, sign-in, ...) falls back to index.html.
+DirectorySlash Off
+Options -MultiViews
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
+  # The home page.
+  RewriteRule ^$ _home.html [L]
+
+  # Real files (assets, images, sitemaps) as they are.
+  RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
+  # A missing .html file goes to the app (this also ends the loop for
+  # junk like /mchongoanos/12/foo, which would otherwise keep growing).
+  RewriteRule \.html$ index.html [L]
+
+  # A pre-rendered page for this path.
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+
   RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Pages, crawler files and the /app.js + /app.css pointers change with
+  # every build; hashed assets never do.
+  <FilesMatch "(\.(html|xml|txt)|^app\.(js|css))$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "^llms(-full)?\.txt$">
+    Header set Content-Type "text/plain; charset=utf-8"
+  </FilesMatch>
 </IfModule>

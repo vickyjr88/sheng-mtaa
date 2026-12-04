@@ -5,6 +5,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+  # Daily rebuild at 03:15 Nairobi time: new words, mchongoano, riengs,
+  # products and deals get their pre-rendered pages and sitemap entries,
+  # and the home page gets the new word of the day.
+  schedule:
+    - cron: '15 0 * * *'
 
 jobs:
   build:

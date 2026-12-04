@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { priceLabel } from '../api/products'
 import type { Product } from '../types/api'
 import { WhatsAppOrderButton } from './WhatsAppOrderButton'
 import { WishlistHeartButton } from './WishlistHeartButton'
@@ -23,7 +24,7 @@ export function ProductCard({ product }: { product: Product }) {
           {product.brand && <p className="text-xs font-semibold uppercase tracking-wide text-tan">{product.brand}</p>}
           <h3 className="mt-0.5 truncate font-bold text-ink">{product.name}</h3>
           <div className="mt-1 flex items-center justify-between">
-            <span className="font-bold text-brand-600">{product.display_price}</span>
+            <span className="font-bold text-brand-600">{priceLabel(product)}</span>
             {!product.in_stock && <span className="text-xs font-semibold text-tan">Out of stock</span>}
           </div>
         </div>

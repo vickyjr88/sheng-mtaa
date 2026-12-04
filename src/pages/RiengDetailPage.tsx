@@ -7,7 +7,8 @@ import { ErrorMessage } from '../components/ErrorMessage'
 import { LikeButton } from '../components/LikeButton'
 import { ShareButton } from '../components/ShareButton'
 import { Spinner } from '../components/Spinner'
-import { titleFromText, usePageTitle } from '../hooks/usePageTitle'
+import { usePageTitle } from '../hooks/usePageTitle'
+import { riengDescription, riengTitle } from '../seo/describe'
 
 export function RiengDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -19,7 +20,10 @@ export function RiengDetailPage() {
     enabled: Boolean(id),
   })
 
-  usePageTitle(titleFromText(rieng?.text))
+  usePageTitle(rieng ? riengTitle(rieng) : null, {
+    description: rieng ? riengDescription(rieng) : null,
+    type: 'article',
+  })
 
   if (isPending) return <Spinner />
   if (error || !rieng) return <ErrorMessage />

@@ -29,7 +29,7 @@ export function SkeletonCards({ count = 6, className = '' }: { count?: number; c
 
 export function SkeletonTiles({ count = 8 }: { count?: number }) {
   return (
-    <div role="status" aria-label="Loading" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+    <div role="status" aria-label="Loading" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
       {Array.from({ length: count }, (_, i) => (
         <div key={i} className="overflow-hidden rounded-2xl border border-line bg-surface">
           <div className="skeleton aspect-square rounded-none" />

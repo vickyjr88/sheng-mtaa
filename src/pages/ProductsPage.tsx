@@ -77,7 +77,7 @@ export function ProductsPage() {
         <p className="py-8 text-center text-sm text-tan">No products match your search.</p>
       )}
 
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {visibleItems.map((product, index) => (
           <div key={product.id} ref={index === visibleItems.length - 1 ? sentinelRef : undefined}>
             <ProductCard product={product} />

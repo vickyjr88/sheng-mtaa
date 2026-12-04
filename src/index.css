@@ -99,3 +99,30 @@ body {
     padding-bottom: 0;
   }
 }
+
+/* Pre-rendered page content (scripts/prerender.mjs): what crawlers read,
+   and what a visitor sees for a moment before the app takes over. */
+.prerender {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+.prerender header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+}
+.prerender .brand { font-weight: 900; font-size: 1.125rem; color: var(--color-ink); }
+.prerender a { color: var(--color-brand-600); }
+.prerender .crumbs { font-size: 0.8rem; color: var(--color-tan); margin-bottom: 0.75rem; }
+.prerender h1 { font-size: 1.875rem; font-weight: 900; color: var(--color-ink); line-height: 1.2; }
+.prerender h2 { font-size: 1.125rem; font-weight: 800; color: var(--color-ink); margin-top: 1.5rem; }
+.prerender p, .prerender blockquote { margin-top: 0.5rem; }
+.prerender ul { list-style: disc; padding-left: 1.25rem; margin-top: 0.5rem; }
+.prerender img { max-width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem; }
+.prerender footer { margin-top: 3rem; display: flex; gap: 1rem; font-size: 0.875rem; }

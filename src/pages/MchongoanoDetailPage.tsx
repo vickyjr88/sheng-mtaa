@@ -7,7 +7,8 @@ import { ErrorMessage } from '../components/ErrorMessage'
 import { LikeButton } from '../components/LikeButton'
 import { ShareButton } from '../components/ShareButton'
 import { Spinner } from '../components/Spinner'
-import { titleFromText, usePageTitle } from '../hooks/usePageTitle'
+import { usePageTitle } from '../hooks/usePageTitle'
+import { mchongoanoDescription, mchongoanoTitle } from '../seo/describe'
 
 export function MchongoanoDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -19,7 +20,10 @@ export function MchongoanoDetailPage() {
     enabled: Boolean(id),
   })
 
-  usePageTitle(titleFromText(mchongoano?.text))
+  usePageTitle(mchongoano ? mchongoanoTitle(mchongoano) : null, {
+    description: mchongoano ? mchongoanoDescription(mchongoano) : null,
+    type: 'article',
+  })
 
   if (isPending) return <Spinner />
   if (error || !mchongoano) return <ErrorMessage />

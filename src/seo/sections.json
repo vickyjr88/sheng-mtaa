@@ -1,0 +1,97 @@
+{
+  "site": {
+    "name": "Sheng Mtaa",
+    "origin": "https://app.shengmtaa.com",
+    "defaultTitle": "Sheng Mtaa: Sheng Dictionary, Mchongoano & Riengs",
+    "description": "Sheng Mtaa is the Kenyan Sheng dictionary: thousands of Sheng words with their meanings and examples, plus mchongoano, riengs and a street-wear shop.",
+    "locale": "en_KE",
+    "twitter": "@shengmtaa"
+  },
+  "sections": [
+    {
+      "key": "home", "path": "/", "changefreq": "daily", "priority": 1.0,
+      "title": "Sheng Mtaa: Sheng Dictionary, Mchongoano & Riengs",
+      "description": "Learn Kenyan Sheng. Look up thousands of Sheng words with meanings and examples, get a new word every day, and laugh at mchongoano and riengs.",
+      "card": { "eyebrow": "Neno la siku, kila siku", "headline": "Learn Sheng the mtaa way", "sub": "Thousands of Sheng words, mchongoano and riengs", "chips": ["Sheng", "Mchongoano", "Riengs", "Shop"] }
+    },
+    {
+      "key": "shengs", "path": "/shengs", "changefreq": "daily", "priority": 0.9,
+      "title": "Sheng Dictionary: Kenyan Sheng Words & Meanings",
+      "description": "Browse the Sheng dictionary: Kenyan street slang words with their meanings, example sentences, synonyms and origins, added by the mtaa.",
+      "card": { "eyebrow": "Sheng dictionary", "headline": "What does it mean in Sheng?", "sub": "Words, meanings, examples and origins", "chips": ["Howdhes", "Manzi", "Mathe", "Doh"] }
+    },
+    {
+      "key": "mchongoanos", "path": "/mchongoanos", "changefreq": "daily", "priority": 0.8,
+      "title": "Mchongoano: Funny Kenyan Roasts & Jokes",
+      "description": "Read the funniest mchongoano: Kenyan roast jokes in Sheng and Swahili, shared by the community. Laugh, like and share your own.",
+      "card": { "eyebrow": "Mchongoano", "headline": "Roasts straight from the mtaa", "sub": "Funny Kenyan jokes in Sheng and Swahili", "chips": ["Roasts", "Jokes", "Vibes"] }
+    },
+    {
+      "key": "riengs", "path": "/riengs", "changefreq": "weekly", "priority": 0.7,
+      "title": "Riengs: Sheng Pick-up Lines & Sweet Talk",
+      "description": "Riengs are Sheng pick-up lines and sweet talk. Find a smooth line to try on someone special, or share your best one.",
+      "card": { "eyebrow": "Riengs", "headline": "Pick-up lines, Sheng style", "sub": "Smooth lines to try on someone special", "chips": ["Sweet talk", "Lines", "Mapenzi"] }
+    },
+    {
+      "key": "products", "path": "/products", "changefreq": "daily", "priority": 0.8,
+      "title": "Shop Street Wear: Sneakers & Fashion in Kenya",
+      "description": "Shop sneakers and street wear on Sheng Mtaa. Prices in KSh, pay with M-Pesa or card, with delivery across Kenya.",
+      "card": { "eyebrow": "Sheng Mtaa shop", "headline": "Street wear for the mtaa", "sub": "Sneakers and fashion, delivered across Kenya", "chips": ["Sneakers", "M-Pesa", "Delivery"] }
+    },
+    {
+      "key": "deals", "path": "/deals", "changefreq": "daily", "priority": 0.7,
+      "title": "Deals: Sneaker & Fashion Offers in Kenya",
+      "description": "Today's sneaker and fashion deals from Drip Emporium, picked for the Sheng Mtaa community. See prices, sizes in stock and offers.",
+      "card": { "eyebrow": "Deals", "headline": "Today's drip deals", "sub": "Sneaker and fashion offers in Kenya", "chips": ["Offers", "Sizes in stock", "KSh"] }
+    },
+    {
+      "key": "donate", "path": "/donate", "changefreq": "monthly", "priority": 0.4,
+      "title": "Support Sheng Mtaa",
+      "description": "Keep Sheng Mtaa free for everyone. Support the Sheng dictionary with a donation by M-Pesa or card.",
+      "card": { "eyebrow": "Support", "headline": "Keep Sheng Mtaa free", "sub": "Chip in by M-Pesa or card", "chips": ["M-Pesa", "Card"] }
+    },
+    {
+      "key": "download", "path": "/download", "changefreq": "monthly", "priority": 0.6,
+      "title": "Get the Sheng Mtaa App",
+      "description": "Get the Sheng Mtaa app for Android on Google Play: the Sheng dictionary, mchongoano and riengs in your pocket. iPhone waitlist open.",
+      "card": { "eyebrow": "The app", "headline": "Sheng Mtaa in your pocket", "sub": "Android on Google Play. iPhone waitlist open", "chips": ["Android", "iPhone soon"] }
+    },
+    {
+      "key": "faqs", "path": "/faqs", "changefreq": "monthly", "priority": 0.6,
+      "title": "FAQs: Questions About Sheng & Sheng Mtaa",
+      "description": "Answers to common questions about Sheng, the Kenyan slang, and about using Sheng Mtaa: adding words, accounts, the app and the shop.",
+      "card": { "eyebrow": "FAQs", "headline": "Maswali? We've got answers", "sub": "About Sheng and about Sheng Mtaa", "chips": ["Sheng", "Accounts", "Shop"] }
+    },
+    {
+      "key": "contact", "path": "/contact", "changefreq": "yearly", "priority": 0.4,
+      "title": "Contact Sheng Mtaa",
+      "description": "Get in touch with the Sheng Mtaa team: questions, word corrections, partnerships and shop orders.",
+      "card": { "eyebrow": "Contact", "headline": "Tuongee", "sub": "Questions, corrections and partnerships", "chips": ["Email", "WhatsApp"] }
+    },
+    {
+      "key": "about", "path": "/about", "changefreq": "yearly", "priority": 0.5,
+      "title": "About Sheng Mtaa",
+      "description": "Sheng Mtaa is a community-built home for Sheng, the Kenyan street language: a dictionary, mchongoano, riengs and more.",
+      "card": { "eyebrow": "About", "headline": "Mtaa ya Sheng", "sub": "A community-built home for Kenyan Sheng", "chips": ["Community", "Kenya"] }
+    },
+    {
+      "key": "search", "path": "/search", "changefreq": "monthly", "priority": 0.5, "noSitemap": true,
+      "title": "Search Sheng Mtaa",
+      "description": "Search Sheng words, mchongoano and riengs on Sheng Mtaa.",
+      "card": { "eyebrow": "Search", "headline": "Tafuta neno lolote", "sub": "Search Sheng words, mchongoano and riengs", "chips": ["Words", "Jokes", "Lines"] }
+    },
+    {
+      "key": "terms", "path": "/terms", "changefreq": "yearly", "priority": 0.2,
+      "title": "Terms of Use",
+      "description": "The terms of use for Sheng Mtaa, its app and its shop.",
+      "card": { "eyebrow": "Legal", "headline": "Terms of use", "sub": "The rules for using Sheng Mtaa", "chips": [] }
+    },
+    {
+      "key": "privacy", "path": "/privacy", "changefreq": "yearly", "priority": 0.2,
+      "title": "Privacy Policy",
+      "description": "How Sheng Mtaa handles your information.",
+      "card": { "eyebrow": "Legal", "headline": "Privacy policy", "sub": "How Sheng Mtaa handles your information", "chips": [] }
+    }
+  ],
+  "private": ["/cart", "/checkout", "/orders", "/wishlist", "/me", "/profile", "/submit", "/sign-in", "/sign-up", "/donate/complete", "/checkout/complete"]
+}

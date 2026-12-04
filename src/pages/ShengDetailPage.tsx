@@ -8,6 +8,7 @@ import { LikeButton } from '../components/LikeButton'
 import { ShareButton } from '../components/ShareButton'
 import { Spinner } from '../components/Spinner'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { shengDescription, shengTitle } from '../seo/describe'
 
 const BLANK_VALUES = new Set(['-', 'Unknown', '', null, undefined])
 
@@ -31,7 +32,10 @@ export function ShengDetailPage() {
     enabled: Boolean(slug),
   })
 
-  usePageTitle(sheng?.word)
+  usePageTitle(sheng ? shengTitle(sheng) : null, {
+    description: sheng ? shengDescription(sheng) : null,
+    type: 'article',
+  })
 
   if (isPending) return <Spinner />
   if (error || !sheng) return <ErrorMessage />

@@ -1,12 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { fetchProduct } from '../api/products'
+import { fetchProduct, priceLabel } from '../api/products'
 import { CustomSizeToggle, WhatsAppOrderButton } from '../components/WhatsAppOrderButton'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { ShareButton } from '../components/ShareButton'
 import { Spinner } from '../components/Spinner'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { productDescription, productTitle } from '../seo/describe'
 import { WishlistHeartButton } from '../components/WishlistHeartButton'
 import { useCart } from '../contexts/CartContext'
 import { trackEvent } from '../lib/analytics'
@@ -36,7 +37,11 @@ export function ProductDetailPage() {
   const stock = activeVariant?.stock_quantity ?? 0
   const chosenSize = customSize?.trim() || size
 
-  usePageTitle(product?.name)
+  usePageTitle(product ? productTitle(product) : null, {
+    description: product ? productDescription(product) : null,
+    image: product?.image_urls[0],
+    type: 'product',
+  })
 
   if (isPending) return <Spinner />
   if (error || !product) return <ErrorMessage />
@@ -78,7 +83,7 @@ export function ProductDetailPage() {
         <div>
           {product.brand && <p className="text-sm font-semibold uppercase tracking-wide text-tan">{product.brand}</p>}
           <h1 className="mt-1 text-2xl font-black text-ink">{product.name}</h1>
-          <p className="mt-2 text-2xl font-bold text-brand-600">{product.display_price}</p>
+          <p className="mt-2 text-2xl font-bold text-brand-600">{priceLabel(product)}</p>
           <p className="mt-1 text-sm font-semibold text-ink-soft">
             {product.in_stock ? 'In stock' : 'Available to order'}
           </p>
@@ -88,7 +93,7 @@ export function ProductDetailPage() {
             <ShareButton
               path={`/products/${product.slug}`}
               title={`${product.name} · Sheng Mtaa Shop`}
-              text={`${product.name} - ${product.display_price}`}
+              text={`${product.name} - ${priceLabel(product)}`}
               contentType="Product"
               itemId={product.slug}
             />

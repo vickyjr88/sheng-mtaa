@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, Navigate } from 'react-router-dom'
+import { priceLabel } from '../api/products'
 import { fetchWishlist } from '../api/wishlist'
 import { useAuth } from '../contexts/AuthContext'
 import { ErrorMessage } from '../components/ErrorMessage'
@@ -37,7 +38,7 @@ export function WishlistPage() {
         </p>
       )}
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {items?.map((item) => (
           <article key={item.id} className="group relative overflow-hidden rounded-2xl border border-line bg-surface">
             <Link to={`/products/${item.slug}`} className="block">
@@ -57,7 +58,7 @@ export function WishlistPage() {
                 {item.brand && <p className="text-xs font-semibold uppercase tracking-wide text-tan">{item.brand}</p>}
                 <h3 className="mt-0.5 truncate font-bold text-ink">{item.name}</h3>
                 <div className="mt-1 flex items-center justify-between">
-                  <span className="font-bold text-brand-600">{item.display_price}</span>
+                  <span className="font-bold text-brand-600">{priceLabel(item)}</span>
                   {!item.in_stock && <span className="text-xs font-semibold text-tan">Out of stock</span>}
                 </div>
               </div>

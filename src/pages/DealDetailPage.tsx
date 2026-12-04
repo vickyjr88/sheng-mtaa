@@ -8,6 +8,7 @@ import { ErrorMessage } from '../components/ErrorMessage'
 import { ShareButton } from '../components/ShareButton'
 import { Spinner } from '../components/Spinner'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { dealDescription, dealTitle } from '../seo/describe'
 import { trackEvent } from '../lib/analytics'
 
 export function DealDetailPage() {
@@ -20,7 +21,11 @@ export function DealDetailPage() {
     retry: (count, err) => !(isAxiosError(err) && err.response?.status === 404) && count < 2,
   })
 
-  usePageTitle(deal?.title ?? 'Deal')
+  usePageTitle(deal ? dealTitle(deal) : 'Deal', {
+    description: deal ? dealDescription(deal) : null,
+    image: deal?.image_urls[0] ?? deal?.image_link,
+    type: 'product',
+  })
   // "You might also like" opens another deal on this same page.
   useEffect(() => setActiveImage(0), [slug])
 
