@@ -3,8 +3,14 @@ import { Layout } from './components/Layout'
 import { useScrollToTop } from './hooks/useScrollToTop'
 import { usePageViewTracking } from './hooks/usePageViewTracking'
 import { AboutPage } from './pages/AboutPage'
+import { CartPage } from './pages/CartPage'
+import { CheckoutCompletePage } from './pages/CheckoutCompletePage'
+import { CheckoutPage } from './pages/CheckoutPage'
+import { DonateCompletePage } from './pages/DonateCompletePage'
+import { DonatePage } from './pages/DonatePage'
 import { MchongoanoDetailPage } from './pages/MchongoanoDetailPage'
 import { MchongoanosPage } from './pages/MchongoanosPage'
+import { OrdersPage } from './pages/OrdersPage'
 import { ProductDetailPage } from './pages/ProductDetailPage'
 import { ProductsPage } from './pages/ProductsPage'
 import { ProfilePage } from './pages/ProfilePage'
@@ -36,6 +42,12 @@ export function App() {
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/products/:slug" element={<ProductDetailPage />} />
         <Route path="/wishlist" element={<WishlistPage />} />
+        <Route path="/cart" element={<CartPage />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/checkout/complete" element={<CheckoutCompletePage />} />
+        <Route path="/orders" element={<OrdersPage />} />
+        <Route path="/donate" element={<DonatePage />} />
+        <Route path="/donate/complete" element={<DonateCompletePage />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/sign-in" element={<SignInPage />} />

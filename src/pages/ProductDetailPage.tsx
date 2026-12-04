@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { fetchProduct } from '../api/products'
 import { CustomSizeToggle, WhatsAppOrderButton } from '../components/WhatsAppOrderButton'
 import { ErrorMessage } from '../components/ErrorMessage'
@@ -8,6 +8,8 @@ import { ShareButton } from '../components/ShareButton'
 import { Spinner } from '../components/Spinner'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { WishlistHeartButton } from '../components/WishlistHeartButton'
+import { useCart } from '../contexts/CartContext'
+import { trackEvent } from '../lib/analytics'
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -16,6 +18,10 @@ export function ProductDetailPage() {
   const [variantId, setVariantId] = useState<number | null>(null)
   const [size, setSize] = useState<string | null>(null)
   const [customSize, setCustomSize] = useState<string | null>(null)
+  const [quantity, setQuantity] = useState(1)
+  const [added, setAdded] = useState(false)
+  const [sizeMissing, setSizeMissing] = useState(false)
+  const cart = useCart()
 
   const { data: product, error, isPending } = useQuery({
     queryKey: ['product', slug],
@@ -27,6 +33,8 @@ export function ProductDetailPage() {
   const hasColorChoice = variants.some((v) => v.color)
   const activeVariant = variants.find((v) => v.id === variantId) ?? variants[0]
   const sizesForVariant = activeVariant?.sizes ?? []
+  const stock = activeVariant?.stock_quantity ?? 0
+  const chosenSize = customSize?.trim() || size
 
   usePageTitle(product?.name)
 
@@ -98,6 +106,8 @@ export function ProductDetailPage() {
                       setVariantId(variant.id)
                       setSize(null)
                       setCustomSize(null)
+                      setQuantity(1)
+                      setAdded(false)
                     }}
                     className={`rounded-full border-2 px-4 py-1.5 text-sm font-semibold ${
                       activeVariant?.id === variant.id
@@ -123,6 +133,8 @@ export function ProductDetailPage() {
                     onClick={() => {
                       setSize(s)
                       setCustomSize(null)
+                      setSizeMissing(false)
+                      setAdded(false)
                     }}
                     className={`rounded-full border-2 px-4 py-1.5 text-sm font-semibold ${
                       size === s && !customSize ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-line text-ink-soft'
@@ -132,7 +144,74 @@ export function ProductDetailPage() {
                   </button>
                 ))}
               </div>
-              <CustomSizeToggle onCustomSize={setCustomSize} />
+              <CustomSizeToggle
+                onCustomSize={(value) => {
+                  setCustomSize(value)
+                  setSizeMissing(false)
+                  setAdded(false)
+                }}
+              />
+              {sizeMissing && (
+                <p role="alert" className="mt-2 text-sm font-semibold text-red-600">
+                  Pick a size first.
+                </p>
+              )}
+            </div>
+          )}
+
+          {activeVariant && stock > 0 && (
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <label className="flex items-center gap-2 text-sm font-semibold text-ink">
+                Qty
+                <select
+                  value={quantity}
+                  onChange={(e) => setQuantity(Number(e.target.value))}
+                  className="rounded-xl border border-line bg-white px-3 py-2.5 text-ink focus:border-brand-500 focus:outline-none"
+                >
+                  {Array.from({ length: Math.min(stock, 10) }, (_, i) => i + 1).map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button
+                type="button"
+                onClick={() => {
+                  if (sizesForVariant.length > 0 && !chosenSize) {
+                    setSizeMissing(true)
+                    return
+                  }
+                  cart.add({
+                    variantId: activeVariant.id,
+                    slug: product.slug,
+                    name: product.name,
+                    price: product.price,
+                    imageUrl: product.image_urls[0] ?? null,
+                    color: activeVariant.color,
+                    size: chosenSize ?? null,
+                    quantity,
+                    maxQuantity: stock,
+                  })
+                  setAdded(true)
+                  trackEvent('add_to_cart', {
+                    currency: 'KES',
+                    value: Number(product.price) * quantity,
+                    items: [{ item_id: product.slug, item_name: product.name, quantity }],
+                  })
+                }}
+                className="flex-1 rounded-full bg-brand-500 px-6 py-3 font-bold text-white transition-colors hover:bg-brand-600"
+              >
+                Add to cart
+              </button>
+              {added && (
+                <p role="status" className="w-full text-sm font-semibold text-ink-soft">
+                  Added to your cart.{' '}
+                  <Link to="/cart" className="text-brand-600 hover:underline">
+                    View cart
+                  </Link>
+                </p>
+              )}
             </div>
           )}
 
@@ -141,7 +220,7 @@ export function ProductDetailPage() {
             color={hasColorChoice ? activeVariant?.color : null}
             size={size}
             customSize={customSize}
-            className="mt-6"
+            className={activeVariant && stock > 0 ? 'mt-3' : 'mt-6'}
           />
         </div>
       </div>

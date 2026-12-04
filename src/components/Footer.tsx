@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 
 declare global {
   interface Window {
@@ -48,6 +49,12 @@ export function Footer() {
       >
         Download the app
       </a>
+      <Link
+        to="/donate"
+        className="block rounded-full border border-brand-500 px-4 py-2 text-center font-semibold text-brand-600 transition-colors hover:bg-brand-50"
+      >
+        Support Sheng Mtaa
+      </Link>
       <a
         href="https://twitter.com/shengmtaa"
         target="_blank"
