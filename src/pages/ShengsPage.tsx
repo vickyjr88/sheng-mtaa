@@ -10,6 +10,7 @@ import { SkeletonCards } from '../components/Skeleton'
 import { Spinner } from '../components/Spinner'
 import { useInfiniteScrollSentinel } from '../hooks/useInfiniteScrollSentinel'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { useSearchTracking } from '../hooks/useSearchTracking'
 
 export function ShengsPage() {
   // ?q= prefill, e.g. from the global search's "See all" link.
@@ -27,6 +28,7 @@ export function ShengsPage() {
 
   const sentinelRef = useInfiniteScrollSentinel(() => fetchNextPage(), Boolean(hasNextPage))
   const shengs = data?.pages.flatMap((page) => page.shengs) ?? []
+  useSearchTracking(query, isPending ? undefined : (data?.pages[0]?.pagination.count ?? 0), 'shengs')
 
   return (
     <div>

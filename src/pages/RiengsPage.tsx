@@ -10,6 +10,7 @@ import { SkeletonCards } from '../components/Skeleton'
 import { Spinner } from '../components/Spinner'
 import { useInfiniteScrollSentinel } from '../hooks/useInfiniteScrollSentinel'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { useSearchTracking } from '../hooks/useSearchTracking'
 
 export function RiengsPage() {
   // ?q= prefill, e.g. from the global search's "See all" link.
@@ -27,6 +28,7 @@ export function RiengsPage() {
 
   const sentinelRef = useInfiniteScrollSentinel(() => fetchNextPage(), Boolean(hasNextPage))
   const riengs = data?.pages.flatMap((page) => page.riengs) ?? []
+  useSearchTracking(query, isPending ? undefined : (data?.pages[0]?.pagination.count ?? 0), 'riengs')
 
   return (
     <div>

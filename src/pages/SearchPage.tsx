@@ -5,7 +5,7 @@ import { fetchSearch, SEARCH_MIN_LENGTH } from '../api/search'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { Spinner } from '../components/Spinner'
 import { usePageTitle } from '../hooks/usePageTitle'
-import { trackEvent } from '../lib/analytics'
+import { trackSearchResultClick, useSearchTracking } from '../hooks/useSearchTracking'
 
 const DEBOUNCE_MS = 300
 
@@ -74,13 +74,11 @@ export function SearchPage() {
     staleTime: 60_000,
   })
 
-  useEffect(() => {
-    if (ready) trackEvent('search', { search_term: query })
-  }, [ready, query])
-
   const seeAll = (path: string) => `${path}?q=${encodeURIComponent(query)}`
   const results = ready ? data : undefined
   const total = results ? results.counts.shengs + results.counts.mchongoanos + results.counts.riengs : 0
+  // Only once the results shown are this query's, not the previous one's.
+  useSearchTracking(query, results && results.query === query ? total : undefined, 'all')
 
   return (
     <div className="space-y-4">
@@ -128,7 +126,11 @@ export function SearchPage() {
           <Group title="Sheng" count={results.counts.shengs} seeAllTo={seeAll('/shengs')}>
             {results.shengs.map((sheng) => (
               <li key={sheng.id} className="py-3 first:pt-0 last:pb-0">
-                <Link to={`/shengs/${sheng.slug}`} className="font-bold text-ink hover:text-brand-600">
+                <Link
+                  to={`/shengs/${sheng.slug}`}
+                  onClick={() => trackSearchResultClick(query, 'sheng', sheng.slug)}
+                  className="font-bold text-ink hover:text-brand-600"
+                >
                   {sheng.word}
                 </Link>
                 <p className="mt-0.5 line-clamp-2 text-sm text-ink-soft">{sheng.meaning}</p>
@@ -138,7 +140,11 @@ export function SearchPage() {
           <Group title="Mchongoano" count={results.counts.mchongoanos} seeAllTo={seeAll('/mchongoanos')}>
             {results.mchongoanos.map((item) => (
               <li key={item.id} className="py-3 first:pt-0 last:pb-0">
-                <Link to={`/mchongoanos/${item.id}`} className="line-clamp-2 text-sm text-ink-soft hover:text-brand-600">
+                <Link
+                  to={`/mchongoanos/${item.id}`}
+                  onClick={() => trackSearchResultClick(query, 'mchongoano', item.id)}
+                  className="line-clamp-2 text-sm text-ink-soft hover:text-brand-600"
+                >
                   {item.text}
                 </Link>
               </li>
@@ -147,7 +153,11 @@ export function SearchPage() {
           <Group title="Rieng" count={results.counts.riengs} seeAllTo={seeAll('/riengs')}>
             {results.riengs.map((item) => (
               <li key={item.id} className="py-3 first:pt-0 last:pb-0">
-                <Link to={`/riengs/${item.id}`} className="line-clamp-2 text-sm text-ink-soft hover:text-brand-600">
+                <Link
+                  to={`/riengs/${item.id}`}
+                  onClick={() => trackSearchResultClick(query, 'rieng', item.id)}
+                  className="line-clamp-2 text-sm text-ink-soft hover:text-brand-600"
+                >
                   {item.text}
                 </Link>
               </li>
