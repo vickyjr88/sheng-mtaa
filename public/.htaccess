@@ -22,6 +22,11 @@ Options -MultiViews
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
+  # Nothing else under /.well-known (agent manifests, security.txt, ...)
+  # exists: answer 404 rather than the app's HTML, which tools that probe
+  # these addresses read as a broken file.
+  RewriteRule ^\.well-known/ - [R=404,L]
+
   # A missing .html file goes to the app (this also ends the loop for
   # junk like /mchongoanos/12/foo, which would otherwise keep growing).
   RewriteRule \.html$ index.html [L]

@@ -110,7 +110,7 @@ export function CommentItem({ comment, onReply }: CommentItemProps) {
             <button
               type="submit"
               disabled={save.isPending || draft.trim().length < COMMENT_MIN_LENGTH}
-              className="rounded-full bg-brand-500 px-4 py-1.5 font-bold text-white hover:bg-brand-600 disabled:opacity-50"
+              className="rounded-full bg-brand-cta px-4 py-1.5 font-bold text-white hover:bg-brand-cta-hover disabled:opacity-50"
             >
               {save.isPending ? 'Saving…' : 'Save'}
             </button>

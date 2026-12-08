@@ -8,6 +8,7 @@ import { Spinner } from '../components/Spinner'
 import { WhatsAppOrderButton } from '../components/WhatsAppOrderButton'
 import { WishlistHeartButton } from '../components/WishlistHeartButton'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { ResizedImage } from '../components/ResizedImage'
 
 export function WishlistPage() {
   usePageTitle('Wishlist')
@@ -44,8 +45,9 @@ export function WishlistPage() {
             <Link to={`/products/${item.slug}`} className="block">
               <div className="aspect-square overflow-hidden bg-cream-deep">
                 {item.image_url ? (
-                  <img
+                  <ResizedImage
                     src={item.image_url}
+                    width={400}
                     alt={item.name}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform group-hover:scale-105"
@@ -70,7 +72,7 @@ export function WishlistPage() {
             <div className="flex gap-2 px-3 pb-3">
               <Link
                 to={`/products/${item.slug}`}
-                className="flex-1 rounded-full border-2 border-brand-500 py-1.5 text-center text-sm font-bold text-brand-600 transition-colors hover:bg-brand-500 hover:text-white"
+                className="flex-1 rounded-full border-2 border-brand-500 py-1.5 text-center text-sm font-bold text-brand-600 transition-colors hover:bg-brand-cta hover:text-white"
               >
                 View
               </Link>

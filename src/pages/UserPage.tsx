@@ -64,7 +64,7 @@ export function UserPage() {
       <div className="flex flex-wrap items-center gap-4">
         <div
           aria-hidden="true"
-          className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-500 text-2xl font-black text-white"
+          className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-cta text-2xl font-black text-white"
         >
           {initial}
         </div>

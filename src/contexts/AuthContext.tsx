@@ -1,14 +1,9 @@
-import {
-  createUserWithEmailAndPassword,
-  onIdTokenChanged,
-  signInWithEmailAndPassword,
-  signOut as firebaseSignOut,
-  updateProfile,
-} from 'firebase/auth'
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { verifyFirebaseToken } from '../api/users'
 import { setAuthToken } from '../api/client'
-import { firebaseAuth } from '../lib/firebase'
+
+// Firebase loads in its own chunk after the first paint.
+const loadFirebase = () => import('../lib/firebase')
 import type { AppUser } from '../types/api'
 
 interface AuthContextValue {
@@ -31,28 +26,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Firebase persists the session itself; on load (or whenever the ID
     // token refreshes) re-verify with our backend so `user` reflects the
     // app's own user record, not just Firebase's.
-    const unsubscribe = onIdTokenChanged(firebaseAuth, async (firebaseUser) => {
-      if (!firebaseUser) {
-        setAuthToken(null)
-        setUser(null)
-        setLoading(false)
-        return
-      }
+    let unsubscribe = () => {}
+    let cancelled = false
+    loadFirebase().then(({ firebaseAuth, onIdTokenChanged }) => {
+      if (cancelled) return
+      unsubscribe = onIdTokenChanged(firebaseAuth, async (firebaseUser) => {
+        if (!firebaseUser) {
+          setAuthToken(null)
+          setUser(null)
+          setLoading(false)
+          return
+        }
 
-      try {
-        const token = await firebaseUser.getIdToken()
-        setAuthToken(token)
-        const appUser = await verifyFirebaseToken(token)
-        setUser(appUser)
-      } catch {
-        setAuthToken(null)
-        setUser(null)
-      } finally {
-        setLoading(false)
-      }
-    })
+        try {
+          const token = await firebaseUser.getIdToken()
+          setAuthToken(token)
+          const appUser = await verifyFirebaseToken(token)
+          setUser(appUser)
+        } catch {
+          setAuthToken(null)
+          setUser(null)
+        } finally {
+          setLoading(false)
+        }
+      })
+    }, () => setLoading(false))
 
-    return unsubscribe
+    return () => {
+      cancelled = true
+      unsubscribe()
+    }
   }, [])
 
   const value = useMemo<AuthContextValue>(
@@ -60,14 +63,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       loading,
       async signIn(email, password) {
+        const { firebaseAuth, signInWithEmailAndPassword } = await loadFirebase()
         await signInWithEmailAndPassword(firebaseAuth, email, password)
       },
       async signUp(firstName, lastName, email, password) {
+        const { firebaseAuth, createUserWithEmailAndPassword, updateProfile } = await loadFirebase()
         const credential = await createUserWithEmailAndPassword(firebaseAuth, email, password)
         await updateProfile(credential.user, { displayName: `${firstName} ${lastName}` })
       },
       async signOut() {
-        await firebaseSignOut(firebaseAuth)
+        const { firebaseAuth, signOut } = await loadFirebase()
+        await signOut(firebaseAuth)
       },
       replaceUser: setUser,
     }),

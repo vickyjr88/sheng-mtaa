@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router-dom'
 import { App } from './App.tsx'
 import { AuthProvider } from './contexts/AuthContext.tsx'
 import { CartProvider } from './contexts/CartContext.tsx'
+import { loadAdsWhenIdle } from './lib/ads'
 import { initAnalytics } from './lib/analytics'
 import './index.css'
 
@@ -20,7 +21,19 @@ const queryClient = new QueryClient({
   },
 })
 
+// After a deploy, a tab opened earlier asks for page chunks that no longer
+// exist on the server. Reload to pick up the new build (at most once a
+// minute, so a chunk that really is missing can't loop).
+window.addEventListener('vite:preloadError', (event) => {
+  const key = 'sheng-mtaa-chunk-reload'
+  if (Date.now() - Number(sessionStorage.getItem(key) ?? 0) < 60_000) return
+  sessionStorage.setItem(key, String(Date.now()))
+  event.preventDefault()
+  window.location.reload()
+})
+
 initAnalytics()
+loadAdsWhenIdle()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

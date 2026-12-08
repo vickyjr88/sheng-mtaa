@@ -79,7 +79,7 @@ export function DealsPage() {
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {visibleItems.map((deal, index) => (
           <div key={deal.id} ref={index === visibleItems.length - 1 ? sentinelRef : undefined}>
-            <DealCard deal={deal} />
+            <DealCard deal={deal} priority={index < 4} />
           </div>
         ))}
       </div>

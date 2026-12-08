@@ -77,7 +77,7 @@ function CartButton() {
     >
       <Icon name="cart" />
       {count > 0 && (
-        <span className="absolute -right-0.5 -top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-brand-500 px-1 text-[10px] font-bold text-white">
+        <span className="absolute -right-0.5 -top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-brand-cta px-1 text-[10px] font-bold text-white">
           {count > 99 ? '99+' : count}
         </span>
       )}
@@ -125,7 +125,7 @@ function AccountButton() {
         </Link>
         <Link
           to="/sign-up"
-          className="whitespace-nowrap rounded-full bg-brand-500 px-4 py-1.5 text-sm font-bold text-white transition-colors hover:bg-brand-600"
+          className="whitespace-nowrap rounded-full bg-brand-cta px-4 py-1.5 text-sm font-bold text-white transition-colors hover:bg-brand-cta-hover"
         >
           Sign up
         </Link>
@@ -141,7 +141,7 @@ function AccountButton() {
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label="Your account"
-        className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-500 text-sm font-black text-white ring-offset-2 ring-offset-cream transition hover:ring-2 hover:ring-brand-300"
+        className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-cta text-sm font-black text-white ring-offset-2 ring-offset-cream transition hover:ring-2 hover:ring-brand-300"
       >
         {initialOf(user)}
       </button>
@@ -189,7 +189,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
           <Link to="/sign-in" onClick={onClose} className="flex-1 rounded-full border border-line py-2 text-center text-sm font-semibold text-ink">
             Log in
           </Link>
-          <Link to="/sign-up" onClick={onClose} className="flex-1 rounded-full bg-brand-500 py-2 text-center text-sm font-bold text-white">
+          <Link to="/sign-up" onClick={onClose} className="flex-1 rounded-full bg-brand-cta py-2 text-center text-sm font-bold text-white">
             Sign up
           </Link>
         </div>

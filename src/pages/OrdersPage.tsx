@@ -63,7 +63,7 @@ function OrderCard({ order }: { order: OrderSummary }) {
             type="button"
             disabled={pay.isPending}
             onClick={() => pay.mutate()}
-            className="rounded-full bg-brand-500 px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-brand-600 disabled:opacity-50"
+            className="rounded-full bg-brand-cta px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-brand-cta-hover disabled:opacity-50"
           >
             {pay.isPending ? 'Starting payment…' : 'Pay now'}
           </button>

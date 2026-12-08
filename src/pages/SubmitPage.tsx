@@ -26,7 +26,7 @@ const TEXT_MIN = 5
 const TEXT_MAX = 2000
 
 const submitClass =
-  'rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50'
+  'rounded-full bg-brand-cta px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-cta-hover disabled:cursor-not-allowed disabled:opacity-50'
 
 function ShengForm({ onDone }: { onDone: (path: string) => void }) {
   const [fields, setFields] = useState<Required<ShengSubmission>>({
@@ -179,7 +179,7 @@ export function SubmitPage() {
             onClick={() => setSearchParams({ type: key }, { replace: true })}
             className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${
               kind === key
-                ? 'border-brand-500 bg-brand-500 text-white'
+                ? 'border-brand-cta bg-brand-cta text-white'
                 : 'border-line bg-surface text-ink-soft hover:border-brand-500 hover:text-brand-600'
             }`}
           >

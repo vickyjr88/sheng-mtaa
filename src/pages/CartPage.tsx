@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { formatKes } from '../api/shop'
 import { useCart } from '../contexts/CartContext'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { ResizedImage } from '../components/ResizedImage'
 
 export function CartPage() {
   usePageTitle('Your cart')
@@ -14,7 +15,7 @@ export function CartPage() {
         <p className="mt-2 text-sm text-ink-soft">Find something you like in the shop.</p>
         <Link
           to="/products"
-          className="mt-4 inline-block rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-600"
+          className="mt-4 inline-block rounded-full bg-brand-cta px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-cta-hover"
         >
           Go to the shop
         </Link>
@@ -32,7 +33,7 @@ export function CartPage() {
           return (
             <li key={`${item.variantId}-${item.size ?? ''}`} className="flex gap-4 py-4">
               <Link to={`/products/${item.slug}`} className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-cream-deep">
-                {item.imageUrl && <img src={item.imageUrl} alt="" className="h-full w-full object-cover" />}
+                {item.imageUrl && <ResizedImage src={item.imageUrl} width={96} alt="" className="h-full w-full object-cover" />}
               </Link>
               <div className="min-w-0 flex-1">
                 <Link to={`/products/${item.slug}`} className="font-bold text-ink hover:text-brand-600">
@@ -86,7 +87,7 @@ export function CartPage() {
         </div>
         <Link
           to="/checkout"
-          className="rounded-full bg-brand-500 px-8 py-3 font-bold text-white transition-colors hover:bg-brand-600"
+          className="rounded-full bg-brand-cta px-8 py-3 font-bold text-white transition-colors hover:bg-brand-cta-hover"
         >
           Checkout
         </Link>

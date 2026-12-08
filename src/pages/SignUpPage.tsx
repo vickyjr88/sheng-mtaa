@@ -97,7 +97,7 @@ export function SignUpPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-600 disabled:opacity-50"
+          className="w-full rounded-full bg-brand-cta px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-cta-hover disabled:opacity-50"
         >
           {submitting ? 'Creating account…' : 'Sign up'}
         </button>

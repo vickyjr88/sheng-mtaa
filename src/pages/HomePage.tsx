@@ -7,8 +7,9 @@ import { formatKes } from '../api/shop'
 import { fetchRecentRiengs } from '../api/riengs'
 import { fetchRecentShengs, fetchWordOfTheDay } from '../api/shengs'
 import { Icon } from '../components/Icons'
+import { ResizedImage } from '../components/ResizedImage'
 import { ShareButton } from '../components/ShareButton'
-import { SkeletonCards, SkeletonLines } from '../components/Skeleton'
+import { SkeletonCards } from '../components/Skeleton'
 import { useAuth } from '../contexts/AuthContext'
 import { usePageTitle } from '../hooks/usePageTitle'
 
@@ -22,7 +23,9 @@ function WordOfTheDayHero() {
   })
 
   return (
-    <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#e58619] via-[#c8561c] to-[#0b7a70] p-6 text-white shadow-lg shadow-black/10 sm:p-8">
+    // min-h reserves the room the loaded word takes, so the page below it
+    // doesn't jump down when it arrives.
+    <section className="relative min-h-[17rem] overflow-hidden rounded-3xl bg-gradient-to-br from-[#e58619] via-[#c8561c] to-[#0b7a70] p-6 text-white shadow-lg shadow-black/10 sm:p-8">
       {/* Matatu-art stripes in the corner. */}
       <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rotate-12 opacity-20">
         <div className="h-4 w-full rounded-full bg-white" />
@@ -36,6 +39,8 @@ function WordOfTheDayHero() {
         <div className="mt-4 space-y-3">
           <div className="h-10 w-1/2 animate-pulse rounded-lg bg-white/25" />
           <div className="h-4 w-3/4 animate-pulse rounded bg-white/20" />
+          <div className="h-4 w-2/3 animate-pulse rounded bg-white/20" />
+          <div className="!mt-6 h-10 w-36 animate-pulse rounded-full bg-white/25" />
         </div>
       )}
       {isError && (
@@ -117,7 +122,7 @@ function LatestShengs() {
     <section>
       <SectionHeader title="Fresh Sheng" to="/shengs" label="Dictionary" />
       {isPending ? (
-        <SkeletonCards count={4} />
+        <SkeletonCards count={6} />
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">
           {data?.slice(0, 6).map((s) => (
@@ -149,8 +154,16 @@ function Quotes({ kind }: { kind: 'mchongoano' | 'rieng' }) {
       <SectionHeader title={mchongoano ? 'Mchongoano' : 'Riengs'} to={base} label="More" />
       <div className="rounded-2xl border border-line bg-surface p-2">
         {isPending ? (
-          <div className="p-2">
-            <SkeletonLines count={3} />
+          // Shaped like the four quotes that replace it: a jump in height
+          // here would push everything below it down the page.
+          <div role="status" aria-label="Loading" className="divide-y divide-line">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="space-y-2 p-3 pl-10">
+                <div className="skeleton h-3.5 w-full" />
+                <div className="skeleton h-3.5 w-11/12" />
+                <div className="skeleton h-3.5 w-1/2" />
+              </div>
+            ))}
           </div>
         ) : (
           <ul className="divide-y divide-line">
@@ -187,7 +200,7 @@ function ShopStrip() {
             className="w-40 shrink-0 snap-start overflow-hidden rounded-2xl border border-line bg-surface sm:w-48"
           >
             <div className="aspect-square bg-cream-deep">
-              <img src={p.image_urls[0]} alt={p.name} loading="lazy" className="h-full w-full object-cover" />
+              <ResizedImage src={p.image_urls[0]} width={192} alt={p.name} loading="lazy" className="h-full w-full object-cover" />
             </div>
             <div className="p-3">
               <p className="truncate text-sm font-bold text-ink">{p.name}</p>

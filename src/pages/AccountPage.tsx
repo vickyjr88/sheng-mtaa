@@ -15,7 +15,7 @@ export function AccountPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-5">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-500 text-xl font-black text-white">
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-cta text-xl font-black text-white">
           {initialOf(user)}
         </div>
         <div className="min-w-0">

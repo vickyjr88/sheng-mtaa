@@ -11,6 +11,7 @@ import { productDescription, productTitle } from '../seo/describe'
 import { WishlistHeartButton } from '../components/WishlistHeartButton'
 import { useCart } from '../contexts/CartContext'
 import { trackEvent } from '../lib/analytics'
+import { ResizedImage } from '../components/ResizedImage'
 
 
 // The most of one item the quantity picker offers.
@@ -62,7 +63,7 @@ export function ProductDetailPage() {
         <div>
           <div className="relative aspect-square overflow-hidden rounded-xl bg-cream-deep">
             {product.image_urls[activeImage] ? (
-              <img src={product.image_urls[activeImage]} alt={product.name} className="h-full w-full object-cover" />
+              <ResizedImage src={product.image_urls[activeImage]} width={640} alt={product.name} className="h-full w-full object-cover" />
             ) : (
               <div className="flex h-full w-full items-center justify-center text-tan">No image</div>
             )}
@@ -79,7 +80,7 @@ export function ProductDetailPage() {
                     index === activeImage ? 'border-brand-500' : 'border-line'
                   }`}
                 >
-                  <img src={url} alt="" className="h-full w-full object-cover" />
+                  <ResizedImage src={url} width={64} alt="" className="h-full w-full object-cover" />
                 </button>
               ))}
             </div>
@@ -211,7 +212,7 @@ export function ProductDetailPage() {
                     items: [{ item_id: product.slug, item_name: product.name, quantity }],
                   })
                 }}
-                className="flex-1 rounded-full bg-brand-500 px-6 py-3 font-bold text-white transition-colors hover:bg-brand-600"
+                className="flex-1 rounded-full bg-brand-cta px-6 py-3 font-bold text-white transition-colors hover:bg-brand-cta-hover"
               >
                 Add to cart
               </button>

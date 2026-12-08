@@ -72,7 +72,7 @@ export function CommentForm({ commentableId, commentableType, onDone, onCancel }
         <button
           type="submit"
           disabled={mutation.isPending || !valid}
-          className="rounded-full bg-brand-500 px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-full bg-brand-cta px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-brand-cta-hover disabled:cursor-not-allowed disabled:opacity-50"
         >
           {mutation.isPending ? 'Posting…' : isReply ? 'Reply' : 'Post comment'}
         </button>

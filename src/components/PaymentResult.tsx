@@ -31,6 +31,6 @@ export function PaymentResult({
 }
 
 export const primaryButtonClass =
-  'inline-block rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50'
+  'inline-block rounded-full bg-brand-cta px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-cta-hover disabled:cursor-not-allowed disabled:opacity-50'
 export const secondaryButtonClass =
   'inline-block rounded-full border border-line px-6 py-2.5 text-sm font-semibold text-ink-soft transition-colors hover:border-brand-500 hover:text-brand-600'

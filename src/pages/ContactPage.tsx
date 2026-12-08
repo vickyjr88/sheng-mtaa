@@ -97,7 +97,7 @@ export function ContactPage() {
         <button
           type="submit"
           disabled={send.isPending}
-          className="w-full rounded-full bg-brand-500 px-6 py-3 font-bold text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-full bg-brand-cta px-6 py-3 font-bold text-white transition-colors hover:bg-brand-cta-hover disabled:cursor-not-allowed disabled:opacity-50"
         >
           {send.isPending ? 'Sending…' : 'Send message'}
         </button>

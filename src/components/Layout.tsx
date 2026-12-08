@@ -16,7 +16,9 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="pb-tabbar flex min-h-svh flex-col bg-cream">
       <Navigation />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+      {/* Content pages fill at least a screen, so the footer (and its ad)
+          starts below the fold and doesn't jump down as the page loads. */}
+      <main className={`mx-auto w-full max-w-6xl flex-1 px-4 py-6 ${showRail ? 'min-h-svh' : ''}`}>
         {showRail ? (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
             <div className="min-w-0">{children}</div>

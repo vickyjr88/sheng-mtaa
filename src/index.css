@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/noto-sans/wght.css";
 
 @theme {
   /* Sheng Mtaa brand palette, carried over from shengmtaa.com so the app
@@ -17,6 +19,10 @@
   --color-brand-500: #e58619;
   --color-brand-600: #d17615;
   --color-brand-700: #a85e10;
+  /* Filled buttons and badges with white text: the brand orange darkened
+     just enough for WCAG AA contrast (4.7:1) in both themes. */
+  --color-brand-cta: #ad5f0f;
+  --color-brand-cta-hover: #964f0a;
 
   /* Cards and panels; the page itself is cream. */
   --color-surface: #ffffff;
@@ -25,7 +31,7 @@
   --color-accent-500: #0f9488;
   --color-accent-600: #0b7a70;
 
-  --font-sans: "Plus Jakarta Sans", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Noto Sans Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* `dark:` follows the .dark class on <html>, which index.html sets before

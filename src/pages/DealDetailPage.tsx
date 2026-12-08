@@ -10,6 +10,7 @@ import { Spinner } from '../components/Spinner'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { dealDescription, dealTitle } from '../seo/describe'
 import { trackEvent } from '../lib/analytics'
+import { ResizedImage } from '../components/ResizedImage'
 
 export function DealDetailPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -55,7 +56,7 @@ export function DealDetailPage() {
         <div>
           <div className="relative aspect-square overflow-hidden rounded-xl bg-cream-deep">
             {images[activeImage] ? (
-              <img src={images[activeImage]} alt={deal.title} className="h-full w-full object-cover" />
+              <ResizedImage src={images[activeImage]} width={640} alt={deal.title} className="h-full w-full object-cover" />
             ) : (
               <div className="flex h-full w-full items-center justify-center text-tan">No image</div>
             )}
@@ -73,7 +74,7 @@ export function DealDetailPage() {
                     index === activeImage ? 'border-brand-500' : 'border-line'
                   }`}
                 >
-                  <img src={url} alt="" className="h-full w-full object-cover" />
+                  <ResizedImage src={url} width={64} alt="" className="h-full w-full object-cover" />
                 </button>
               ))}
             </div>
@@ -108,7 +109,7 @@ export function DealDetailPage() {
               target="_blank"
               rel="noreferrer"
               onClick={() => outbound('shop')}
-              className="rounded-full bg-brand-500 px-6 py-3 text-center font-bold text-white transition-colors hover:bg-brand-600"
+              className="rounded-full bg-brand-cta px-6 py-3 text-center font-bold text-white transition-colors hover:bg-brand-cta-hover"
             >
               Buy on Drip Emporium
             </a>
@@ -143,7 +144,7 @@ export function DealDetailPage() {
             {deal.related.slice(0, 4).map((r) => (
               <Link key={r.id} to={`/deals/${r.slug}`} className="overflow-hidden rounded-xl border border-line">
                 <div className="aspect-square bg-cream-deep">
-                  {r.image_link && <img src={r.image_link} alt="" loading="lazy" className="h-full w-full object-cover" />}
+                  {r.image_link && <ResizedImage src={r.image_link} width={240} alt="" loading="lazy" className="h-full w-full object-cover" />}
                 </div>
                 <div className="p-2">
                   <p className="truncate text-sm font-bold text-ink">{r.title}</p>

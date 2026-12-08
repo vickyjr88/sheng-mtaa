@@ -76,7 +76,7 @@ function ProfileForm({ user }: { user: AppUser }) {
         <button
           type="submit"
           disabled={mutation.isPending}
-          className="rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-600 disabled:opacity-50"
+          className="rounded-full bg-brand-cta px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-cta-hover disabled:opacity-50"
         >
           {mutation.isPending ? 'Saving…' : 'Save profile'}
         </button>
@@ -108,7 +108,7 @@ export function ProfilePage() {
           >
             View public profile
           </Link>
-          <Link to="/submit" className="rounded-full bg-brand-500 px-4 py-1.5 font-bold text-white hover:bg-brand-600">
+          <Link to="/submit" className="rounded-full bg-brand-cta px-4 py-1.5 font-bold text-white hover:bg-brand-cta-hover">
             Add a post
           </Link>
         </div>

@@ -55,6 +55,7 @@ export function ProductsPage() {
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
+          aria-label="Category"
           className="rounded-full border border-line bg-surface px-4 py-3 text-sm text-ink focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
         >
           <option value="">All categories</option>
@@ -80,7 +81,7 @@ export function ProductsPage() {
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {visibleItems.map((product, index) => (
           <div key={product.id} ref={index === visibleItems.length - 1 ? sentinelRef : undefined}>
-            <ProductCard product={product} />
+            <ProductCard product={product} priority={index < 4} />
           </div>
         ))}
       </div>
