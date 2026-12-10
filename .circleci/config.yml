@@ -11,7 +11,15 @@ jobs:
       # Vite 8 needs Node ^20.19 or >=22.12; the old Node 16 sample could not run it.
       - image: cimg/node:22.12
     steps:
-      - checkout
+      # Not the built-in `checkout`: it clones over SSH with a deploy key, and
+      # this repository has none, so it failed with "Permission denied
+      # (publickey)". The repository is public, so HTTPS needs no key.
+      - run:
+          name: Check out the code over HTTPS
+          command: |
+            git clone --filter=blob:none --no-checkout "https://github.com/${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}.git" .
+            git fetch origin "$CIRCLE_SHA1"
+            git checkout --detach "$CIRCLE_SHA1"
       - restore_cache:
           keys:
             - npm-v1-{{ checksum "package-lock.json" }}
