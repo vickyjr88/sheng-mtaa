@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { infoErrorMessage, joinWaitlist, PLAY_STORE_URL } from '../api/info'
 import { FormErrors, TextField } from '../components/FormField'
 import { useAuth } from '../contexts/AuthContext'
+import { useFormToken } from '../hooks/useFormToken'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { trackEvent } from '../lib/analytics'
 
@@ -12,11 +13,13 @@ export function DownloadPage() {
   usePageTitle('Get the app')
   const { user } = useAuth()
   const [email, setEmail] = useState('')
+  const [website, setWebsite] = useState('')
+  const formToken = useFormToken()
   useEffect(() => {
     if (user) setEmail((e) => e || user.email)
   }, [user])
   const waitlist = useMutation({
-    mutationFn: () => joinWaitlist(email.trim()),
+    mutationFn: () => joinWaitlist(email.trim(), formToken, website),
     onSuccess: () => trackEvent('join_group', { group_id: 'ios_waitlist' }),
   })
 
@@ -60,6 +63,17 @@ export function DownloadPage() {
               onChange={setEmail}
               required
               autoComplete="email"
+            />
+            {/* Bot trap: hidden from people and screen readers. */}
+            <input
+              type="text"
+              name="website"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
             />
             {waitlist.isError && <FormErrors messages={[infoErrorMessage(waitlist.error)]} />}
             <button

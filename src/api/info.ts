@@ -14,6 +14,8 @@ export interface ContactMessage {
   message: string
   /** Hidden from people; bots fill it in. */
   website?: string
+  /** Signed by the server when the form was shown (see useFormToken). */
+  form_token?: string
 }
 
 export interface Deal {
@@ -56,8 +58,14 @@ export async function sendContactMessage(message: ContactMessage) {
   await apiClient.post('/contacts', message)
 }
 
-export async function joinWaitlist(email: string) {
-  await apiClient.post('/waitlist', { email })
+export async function joinWaitlist(email: string, formToken?: string, website = '') {
+  await apiClient.post('/waitlist', { email, form_token: formToken, website })
+}
+
+/** A signed, timestamped token the server expects back with a contact or waitlist submission. */
+export async function fetchFormToken() {
+  const { data } = await apiClient.get<{ token: string }>('/form_token')
+  return data.token
 }
 
 export async function fetchDeals() {

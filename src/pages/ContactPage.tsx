@@ -5,16 +5,18 @@ import { infoErrorMessage, sendContactMessage, type ContactMessage } from '../ap
 import { FormErrors, TextAreaField, TextField } from '../components/FormField'
 import { PaymentResult, primaryButtonClass } from '../components/PaymentResult'
 import { useAuth } from '../contexts/AuthContext'
+import { useFormToken } from '../hooks/useFormToken'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { trackEvent } from '../lib/analytics'
 
-const EMPTY: Required<ContactMessage> = { name: '', email: '', phone: '', subject: '', message: '', website: '' }
+const EMPTY: Required<Omit<ContactMessage, 'form_token'>> = { name: '', email: '', phone: '', subject: '', message: '', website: '' }
 
 export function ContactPage() {
   usePageTitle('Contact us')
   const { user } = useAuth()
   const [fields, setFields] = useState(EMPTY)
-  const set = (key: keyof ContactMessage) => (value: string) => setFields((f) => ({ ...f, [key]: value }))
+  const formToken = useFormToken()
+  const set = (key: keyof typeof EMPTY) => (value: string) => setFields((f) => ({ ...f, [key]: value }))
 
   useEffect(() => {
     if (!user) return
@@ -27,9 +29,10 @@ export function ContactPage() {
 
   const send = useMutation({
     mutationFn: () =>
-      sendContactMessage(
-        Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, v.trim()])) as unknown as ContactMessage,
-      ),
+      sendContactMessage({
+        ...(Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, v.trim()])) as unknown as ContactMessage),
+        form_token: formToken,
+      }),
     onSuccess: () => trackEvent('generate_lead', { method: 'contact_form' }),
   })
 
