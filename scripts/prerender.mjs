@@ -19,6 +19,8 @@ const dist = join(root, 'dist')
 const seo = JSON.parse(readFileSync(join(root, 'src/seo/sections.json'), 'utf8'))
 const { site } = seo
 const ORIGIN = site.origin
+// Where each word's indexable page lives (the Rails site); word pages here are canonical to it.
+const DICTIONARY_ORIGIN = site.dictionaryOrigin
 const API = `${(process.env.VITE_API_BASE_URL || 'https://shengmtaa.com').replace(/\/+$/, '')}/api/private`
 const STRICT = Boolean(process.env.CI)
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=net.vitaldigitalmedia.shengmchongoano'
@@ -141,8 +143,8 @@ function crumbsHtml(trail) {
 const pages = []
 
 // title: the full <title>. jsonLd: schema.org objects for this page.
-function page({ path, title, description, image, type = 'website', jsonLd = [], body, trail }) {
-  pages.push({ path, title, description, image, type, jsonLd, body, trail })
+function page({ path, title, description, image, type = 'website', jsonLd = [], body, trail, canonical }) {
+  pages.push({ path, title, description, image, type, jsonLd, body, trail, canonical })
 }
 
 function renderPage(p) {
@@ -152,11 +154,11 @@ function renderPage(p) {
   const head = [
     `<title>${esc(fullTitle)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
-    `<link rel="canonical" href="${esc(url(p.path))}" />`,
+    `<link rel="canonical" href="${esc(p.canonical || url(p.path))}" />`,
     `<meta property="og:type" content="${p.type === 'product' ? 'product' : p.type}" />`,
     `<meta property="og:title" content="${esc(fullTitle)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
-    `<meta property="og:url" content="${esc(url(p.path))}" />`,
+    `<meta property="og:url" content="${esc(p.canonical || url(p.path))}" />`,
     `<meta property="og:image" content="${esc(image)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
   ].join('\n    ')
@@ -218,7 +220,7 @@ function shengTerm(s) {
     '@id': `${url(`/shengs/${s.slug}`)}#term`,
     name: s.word,
     description: d.usable(s.meaning),
-    url: url(`/shengs/${s.slug}`),
+    url: `${DICTIONARY_ORIGIN}/shengs/${s.slug}`,
     inDefinedTermSet: { '@id': TERM_SET['@id'] },
   }
   if (d.usable(s.synonyms)) term.alternateName = d.usable(s.synonyms)
@@ -244,6 +246,8 @@ const shengItem = (s) => `<li><a href="/shengs/${s.slug}"><strong>${esc(s.word)}
 const textItem = (base, x) => `<li><a href="/${base}/${x.id}">${esc(d.shorten(x.text, 180))}</a></li>`
 
 // Home
+// A fixed heading for the site; the word of the day changes daily and stays an h2 below it.
+const HOME_H1 = 'Sheng Mtaa: Sheng dictionary and mchongoano'
 {
   const wotd = wordOfTheDay && wordOfTheDay.slug
     ? `<section><h2>Neno la siku (word of the day): ${esc(wordOfTheDay.word)}</h2><p><strong>${esc(wordOfTheDay.word)}</strong> means: ${esc(wordOfTheDay.meaning)}</p>${d.usable(wordOfTheDay.use) ? `<p>Example: ${esc(wordOfTheDay.use)}</p>` : ''}<p><a href="/shengs/${wordOfTheDay.slug}">More about ${esc(wordOfTheDay.word)}</a></p></section>`
@@ -255,7 +259,7 @@ const textItem = (base, x) => `<li><a href="/${base}/${x.id}">${esc(d.shorten(x.
     description: s.description,
     image: `${ORIGIN}/og/home.jpg`,
     jsonLd: [ORG, WEBSITE],
-    body: `<h1>${esc(s.title)}</h1><p>${esc(s.description)}</p>
+    body: `<h1>${esc(HOME_H1)}</h1><p>${esc(s.description)}</p>
 <p>Sheng is the street language of Nairobi and urban Kenya. It mixes Swahili and English with words from Kikuyu, Luo, Luhya and more, and changes fast. Sheng Mtaa collects ${shengs.length.toLocaleString('en-US')} Sheng words with meanings, examples and origins, written by the people who speak it.</p>
 ${wotd}
 <section><h2>Fresh Sheng words</h2><ul>${[...shengs].sort(byNewest).slice(0, 20).map(shengItem).join('')}</ul><p><a href="/shengs">Browse the Sheng dictionary</a></p></section>
@@ -267,7 +271,7 @@ ${wotd}
 // Sheng dictionary
 sectionPage('shengs', {
   jsonLd: [{ ...TERM_SET, hasDefinedTerm: [...shengs].sort(byNewest).slice(0, 100).map((s) => ({ '@id': `${url(`/shengs/${s.slug}`)}#term` })) }],
-  body: `<p>${shengs.length.toLocaleString('en-US')} words so far. The newest are below; every word is listed in the <a href="/sitemap-shengs.xml">sitemap</a> and in <a href="/llms-full.txt">llms-full.txt</a>.</p>
+  body: `<p>${shengs.length.toLocaleString('en-US')} words so far. The newest are below; every word is listed in <a href="/llms-full.txt">llms-full.txt</a>.</p>
 <h2>Newest Sheng words</h2><ul>${[...shengs].sort(byNewest).slice(0, 200).map(shengItem).join('')}</ul>`,
 })
 
@@ -282,6 +286,8 @@ shengsAz.forEach((s, i) => {
     description: d.shengDescription(s),
     image: `${ORIGIN}/og/shengs.jpg`,
     type: 'article',
+    // The same word's page on shengmtaa.com is the one to index; this copy points at it.
+    canonical: `${DICTIONARY_ORIGIN}${path}`,
     trail: [['Home', '/'], ['Sheng dictionary', '/shengs'], [s.word, path]],
     jsonLd: [
       shengTerm(s),
@@ -289,7 +295,7 @@ shengsAz.forEach((s, i) => {
       {
         '@type': 'WebPage',
         '@id': `${url(path)}#page`,
-        url: url(path),
+        url: `${DICTIONARY_ORIGIN}${path}`,
         name: d.shengTitle(s),
         description: d.shengDescription(s),
         about: { '@id': `${url(path)}#term` },
@@ -475,7 +481,7 @@ function sitemap(name, entries) {
 
 const maps = [
   sitemap('sitemap-pages.xml', seo.sections.filter((s) => !s.noSitemap).map((s) => ({ path: s.path, changefreq: s.changefreq, priority: s.priority }))),
-  sitemap('sitemap-shengs.xml', shengs.map((s) => ({ path: `/shengs/${s.slug}`, lastmod: lastmod(s.updated_at), priority: 0.6 }))),
+  // No word sitemap: each word's indexable page is on shengmtaa.com (its sitemap lists them), and the copies here are canonical to it.
   sitemap('sitemap-mchongoanos.xml', mchongoanos.map((m) => ({ path: `/mchongoanos/${m.id}`, lastmod: lastmod(m.updated_at), priority: 0.5 }))),
   sitemap('sitemap-riengs.xml', riengs.map((r) => ({ path: `/riengs/${r.id}`, lastmod: lastmod(r.updated_at), priority: 0.4 }))),
   sitemap('sitemap-products.xml', products.map((p) => ({ path: `/products/${p.slug}`, priority: 0.6 }))),
@@ -520,13 +526,13 @@ writeFileSync(
 
 > ${site.description}
 
-Sheng is the street language of Nairobi and urban Kenya: Swahili and English mixed with words from Kikuyu, Luo, Luhya and more. Sheng Mtaa is a community-built Sheng dictionary (${shengs.length.toLocaleString('en-US')} words, each with a meaning and often an example sentence, synonyms and origin), plus mchongoano (playful roasts) and riengs (pick-up lines). Each word has its own page at ${ORIGIN}/shengs/<slug>. When quoting a meaning, please link to that page.
+Sheng is the street language of Nairobi and urban Kenya: Swahili and English mixed with words from Kikuyu, Luo, Luhya and more. Sheng Mtaa is a community-built Sheng dictionary (${shengs.length.toLocaleString('en-US')} words, each with a meaning and often an example sentence, synonyms and origin), plus mchongoano (playful roasts) and riengs (pick-up lines). Each word has its own page at ${DICTIONARY_ORIGIN}/shengs/<slug>. When quoting a meaning, please link to that page.
 
 ## Dictionary
 
 ${sectionLink('shengs')}
 - [Every word and meaning, as plain text](${url('/llms-full.txt')}): the full dictionary in one file.
-- [Word sitemap](${url('/sitemap-shengs.xml')}): one URL per word.
+- [Word sitemap](${DICTIONARY_ORIGIN}/sitemap.xml): one URL per word, on shengmtaa.com.
 
 ## Humour
 
@@ -555,7 +561,7 @@ const fullLine = (s) => {
     d.usable(s.synonyms) && `Synonyms: ${d.usable(s.synonyms)}`,
     d.usable(s.origin) && `Origin: ${d.usable(s.origin)}`,
   ].filter(Boolean)
-  return `### ${d.usable(s.word)}\n${d.usable(s.meaning)}${extra.length ? `\n${extra.join('\n')}` : ''}\nSource: ${url(`/shengs/${s.slug}`)}\n`
+  return `### ${d.usable(s.word)}\n${d.usable(s.meaning)}${extra.length ? `\n${extra.join('\n')}` : ''}\nSource: ${DICTIONARY_ORIGIN}/shengs/${s.slug}\n`
 }
 writeFileSync(
   join(dist, 'llms-full.txt'),

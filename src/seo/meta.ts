@@ -13,6 +13,13 @@ export function isPrivatePath(pathname: string) {
   return seo.private.some((p) => pathname === p || pathname.startsWith(`${p}/`))
 }
 
+// Word pages exist on both shengmtaa.com and here; shengmtaa.com is the one search engines should index, so a word page here
+// names it as canonical (and the app sitemap leaves words out). /shengs/ngwati → https://shengmtaa.com/shengs/ngwati.
+export function wordCanonical(pathname: string): string | null {
+  const match = pathname.match(/^\/shengs\/([^/]+)\/?$/)
+  return match ? `${SITE.dictionaryOrigin}/shengs/${match[1]}` : null
+}
+
 export const ogImageUrl = (key: string) => `${SITE.origin}/og/${key}.jpg`
 
 export interface PageMeta {

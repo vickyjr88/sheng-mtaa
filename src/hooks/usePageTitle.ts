@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { SITE, applyMeta, dropStaleStructuredData, isPrivatePath, ogImageUrl, sectionFor } from '../seo/meta'
+import { SITE, applyMeta, dropStaleStructuredData, isPrivatePath, ogImageUrl, sectionFor, wordCanonical } from '../seo/meta'
 
 export const SITE_NAME = SITE.name
 
@@ -34,7 +34,7 @@ export function usePageTitle(title?: string | null, options: PageMetaOptions = {
     applyMeta({
       title: fullTitle,
       description: clip(description || section?.description || SITE.description),
-      canonical: noindex ? null : `${SITE.origin}${pathname === '/' ? '/' : pathname.replace(/\/+$/, '')}`,
+      canonical: noindex ? null : wordCanonical(pathname) ?? `${SITE.origin}${pathname === '/' ? '/' : pathname.replace(/\/+$/, '')}`,
       image: image || ogImageUrl(section?.key ?? 'home'),
       noindex,
       type: type ?? 'website',

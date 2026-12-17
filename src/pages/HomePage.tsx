@@ -45,13 +45,13 @@ function WordOfTheDayHero() {
       )}
       {isError && (
         <div className="mt-3">
-          <h1 className="text-3xl font-black sm:text-4xl">Karibu Sheng Mtaa</h1>
+          <h2 className="text-3xl font-black sm:text-4xl">Karibu Sheng Mtaa</h2>
           <p className="mt-2 max-w-xl text-white/90">The street dictionary of Nairobi, written by the mtaa.</p>
         </div>
       )}
       {data && (
         <>
-          <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">{data.sheng.word}</h1>
+          <h2 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">{data.sheng.word}</h2>
           <p className="mt-3 max-w-2xl text-lg font-semibold text-white/95">{data.sheng.meaning}</p>
           {data.sheng.use?.trim() && (
             <p className="mt-3 max-w-2xl border-l-4 border-white/50 pl-3 italic text-white/90">“{data.sheng.use.trim()}”</p>
@@ -249,6 +249,8 @@ export function HomePage() {
   usePageTitle()
   return (
     <div className="space-y-8">
+      {/* The page's heading names the site; the word of the day below is a lower heading, since it changes daily. */}
+      <h1 className="text-2xl font-black tracking-tight text-ink sm:text-3xl">Sheng Mtaa: Sheng dictionary and mchongoano</h1>
       <WordOfTheDayHero />
       <HomeSearch />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">

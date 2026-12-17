@@ -2,6 +2,7 @@
   "site": {
     "name": "Sheng Mtaa",
     "origin": "https://app.shengmtaa.com",
+    "dictionaryOrigin": "https://shengmtaa.com",
     "defaultTitle": "Sheng Mtaa: Sheng Dictionary, Mchongoano & Riengs",
     "description": "Sheng Mtaa is the Kenyan Sheng dictionary: thousands of Sheng words with their meanings and examples, plus mchongoano, riengs and a street-wear shop.",
     "locale": "en_KE",
