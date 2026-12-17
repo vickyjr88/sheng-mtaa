@@ -27,6 +27,10 @@ Options -MultiViews
   # these addresses read as a broken file.
   RewriteRule ^\.well-known/ - [R=404,L]
 
+  # The app had a word sitemap until Dec 2026; word pages now live in
+  # shengmtaa.com's sitemap, so the old address is gone for good (410).
+  RewriteRule ^sitemap-shengs\.xml$ - [G,L]
+
   # A missing .html file goes to the app (this also ends the loop for
   # junk like /mchongoanos/12/foo, which would otherwise keep growing).
   RewriteRule \.html$ index.html [L]
