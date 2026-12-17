@@ -87,10 +87,12 @@ export async function fetchMyOrders() {
   return data.orders
 }
 
-export async function startDonation(amount: number, email: string) {
+export async function startDonation(amount: number, email: string, turnstileToken: string) {
   const { data } = await apiClient.post<{ data: { authorization_url: string; reference: string } }>('/donate-mobile', {
     amount,
     email,
+    turnstile_token: turnstileToken,
+    website: '', // trap field: real visitors never fill it
     callback_url: donateReturnUrl(),
   })
   return data.data

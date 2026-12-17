@@ -3,11 +3,13 @@ import { useEffect, useId, useState } from 'react'
 import { formatKes, shopErrorMessage, startDonation } from '../api/shop'
 import { FormErrors, TextField } from '../components/FormField'
 import { Spinner } from '../components/Spinner'
+import { Turnstile } from '../components/Turnstile'
 import { useAuth } from '../contexts/AuthContext'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { trackEvent } from '../lib/analytics'
 
 const PRESETS = [50, 100, 500, 1000]
+const MIN_AMOUNT = 10
 const MAX_AMOUNT = 1_000_000
 
 export function DonatePage() {
@@ -17,20 +19,24 @@ export function DonatePage() {
   const [preset, setPreset] = useState<number | null>(100)
   const [other, setOther] = useState('')
   const [email, setEmail] = useState('')
+  const [token, setToken] = useState<string | null>(null)
+  const [resetKey, setResetKey] = useState(0)
 
   useEffect(() => {
     if (user) setEmail((e) => e || user.email)
   }, [user])
 
   const amount = preset ?? Math.floor(Number(other))
-  const valid = amount > 0 && amount <= MAX_AMOUNT && email.trim().length > 0
+  const valid = amount >= MIN_AMOUNT && amount <= MAX_AMOUNT && email.trim().length > 0
 
   const donation = useMutation({
-    mutationFn: () => startDonation(amount, email.trim()),
+    mutationFn: () => startDonation(amount, email.trim(), token ?? ''),
     onSuccess: (payment) => {
       trackEvent('begin_checkout', { currency: 'KES', value: amount, item_category: 'donation' })
       window.location.assign(payment.authorization_url)
     },
+    // A token works once: get a fresh one before the next try.
+    onError: () => setResetKey((k) => k + 1),
   })
 
   if (donation.isSuccess) return <Spinner />
@@ -44,7 +50,7 @@ export function DonatePage() {
       <form
         onSubmit={(e) => {
           e.preventDefault()
-          if (valid) donation.mutate()
+          if (valid && token) donation.mutate()
         }}
         className="mt-5 space-y-4"
       >
@@ -72,7 +78,7 @@ export function DonatePage() {
             id={otherId}
             type="number"
             inputMode="numeric"
-            min={1}
+            min={MIN_AMOUNT}
             max={MAX_AMOUNT}
             step={1}
             value={other}
@@ -93,10 +99,11 @@ export function DonatePage() {
           required
           autoComplete="email"
         />
+        <Turnstile action="donate" onToken={setToken} resetKey={resetKey} />
         {donation.isError && <FormErrors messages={[shopErrorMessage(donation.error, 'We could not start the payment.')]} />}
         <button
           type="submit"
-          disabled={!valid || donation.isPending}
+          disabled={!valid || !token || donation.isPending}
           className="w-full rounded-full bg-brand-cta px-6 py-3 font-bold text-white transition-colors hover:bg-brand-cta-hover disabled:cursor-not-allowed disabled:opacity-50"
         >
           {donation.isPending ? 'Starting payment…' : valid ? `Donate ${formatKes(amount)}` : 'Donate'}
